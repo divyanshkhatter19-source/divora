@@ -115,8 +115,9 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 .has-particles .hero__title { opacity: 0; }
 
 .hero__copy { position: absolute; left: var(--pad); right: var(--pad); bottom: max(6svh, 28px); display: grid; gap: 14px; justify-items: start; }
-.hero__descriptor { font: 500 15px/1 var(--body); color: var(--gold); }
-.hero__tagline { font: 500 clamp(1.8rem, 3.4vw, 3rem)/1.04 var(--display); letter-spacing: -0.022em; margin-bottom: 10px; }
+.hero__descriptor { font: 500 clamp(17px, 1.5vw, 22px)/1 var(--body); color: var(--gold); }
+.hero__tagline { font: 500 clamp(2.3rem, 4.6vw, 4.4rem)/1.02 var(--display); letter-spacing: -0.022em; margin-bottom: 10px; }
+.hero__tagline span { white-space: nowrap; }
 
 /* Interactive regions over the 3D objects. CSS decides where the 3D goes. */
 .hit { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: pan-y; }
