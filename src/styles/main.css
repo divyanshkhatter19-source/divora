@@ -407,6 +407,19 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 /* ───────────────────────── Founder ───────────────────────── */
 .about { position: relative; padding: clamp(110px, 14vw, 190px) 0; }
 .about__grid { display: grid; gap: 40px; }
+/* The founder portrait: a cut-out photo, replaced by the 3D particle portrait when WebGL runs. */
+.portrait { position: relative; margin: 0 auto; width: min(100%, 460px); aspect-ratio: 4 / 5; }
+.portrait::before {
+  content: ''; position: absolute; left: 4%; right: 4%; top: 2%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(255, 226, 170, 0.5), 0 0 40px 6px rgba(255, 138, 61, 0.35), 0 0 120px 30px rgba(255, 61, 31, 0.2), inset 0 0 60px 8px rgba(255, 138, 61, 0.18);
+  opacity: calc(0.25 + var(--life, 1) * 0.75); transform: scale(calc(0.92 + var(--life, 1) * 0.08));
+}
+.portrait__img { position: relative; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.6s; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6)); }
+.portrait__canvas { position: absolute; left: -30%; top: -10%; width: 160%; height: 120%; pointer-events: none; display: block; }
+.portrait.is-particles .portrait__img { opacity: 0; }
+.portrait__caption { position: absolute; left: 0; right: 0; bottom: -6px; display: grid; justify-items: center; gap: 4px; text-align: center; opacity: calc(0.3 + var(--life, 1) * 0.7); }
+.portrait__name { font: 600 clamp(1.2rem, 2vw, 1.5rem)/1 var(--display); }
+.portrait__role { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
 .about h2 { margin-top: 18px; font-size: clamp(2.6rem, 6.6vw, 6rem); max-width: 11ch; }
 .about__intro { font-size: clamp(1.2rem, 1.9vw, 1.55rem); line-height: 1.45; color: var(--ink) !important; }
 .about__body > p { color: var(--ink-2); max-width: 36rem; }
@@ -417,8 +430,10 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 .facts dd { margin: 0; }
 .about__sign { display: inline-block; margin-top: 30px !important; font: italic 400 clamp(2.6rem, 5vw, 3.8rem)/1 var(--serif); background: var(--corona); -webkit-background-clip: text; background-clip: text; color: transparent !important; transform: rotate(-5deg); padding: 0 0.1em 0.1em 0; }
 @media (min-width: 900px) {
-  .about__grid { grid-template-columns: 1.05fr 1fr; gap: 6vw; align-items: start; }
-  .about__lead { position: sticky; top: 130px; }
+  .about__grid { grid-template-columns: 1fr 1fr; grid-template-areas: 'portrait lead' 'portrait body'; column-gap: 6vw; row-gap: 36px; align-items: start; }
+  .about__lead { grid-area: lead; }
+  .about__body { grid-area: body; }
+  .portrait { grid-area: portrait; width: min(100%, 540px, calc((100svh - 150px) * 0.8)); position: sticky; top: 110px; }
 }
 
 /* ───────────────────────── 6 · Order ───────────────────────── */

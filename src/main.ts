@@ -55,6 +55,20 @@ initCopyEmail();
 const quality = detectQuality();
 initWork(!!quality);
 
+// The founder's particle portrait: loaded only as the visitor nears it.
+const figure = document.querySelector<HTMLElement>('.portrait');
+if (figure && quality && !state.reduced) {
+  const io = new IntersectionObserver(
+    ([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      import('./world/Portrait').then(({ Portrait }) => new Portrait(figure, quality).load()).catch(() => {});
+    },
+    { rootMargin: '150% 0px' },
+  );
+  io.observe(figure);
+}
+
 if (!quality) {
   root.classList.add('no-webgl');
 } else {
