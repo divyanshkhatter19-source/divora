@@ -41,10 +41,10 @@ void main() {
   // Procedural studio: soft light bars sweeping across the glass.
   float bars = smoothstep(0.82, 1.0, sin(R.y * 5.0 + R.x * 2.2 + uTime * 0.25 + uSpin) * 0.5 + 0.5);
   float key = smoothstep(0.5, 1.0, R.x * 0.7 + R.y * 0.5);
-  vec3 env = vec3(0.03, 0.035, 0.06)
+  vec3 env = vec3(0.032, 0.033, 0.038)
     + vec3(1.0, 0.92, 0.82) * bars * 0.55
     + uGold * key * 0.35
-    + vec3(0.45, 0.5, 1.0) * smoothstep(0.4, 1.0, -R.x) * 0.18;
+    + vec3(0.62, 0.66, 0.76) * smoothstep(0.4, 1.0, -R.x) * 0.18;
   vec3 col = env * (0.35 + f * 1.4) + mix(uGold, uEmber, 0.4) * f * 0.35;
   float a = clamp(0.07 + f * 0.8 + bars * 0.14, 0.0, 0.92);
   gl_FragColor = vec4(col * a, a);
@@ -87,7 +87,7 @@ function composeScreen(img: HTMLImageElement | null, url: string, width: number)
   c.width = cw;
   c.height = ch;
   const ctx = c.getContext('2d')!;
-  ctx.fillStyle = '#0d0e14';
+  ctx.fillStyle = '#0e0e10';
   ctx.fillRect(0, 0, cw, ch);
   if (img) {
     // Cover-fit the screenshot under the bar.
@@ -97,13 +97,13 @@ function composeScreen(img: HTMLImageElement | null, url: string, width: number)
     ctx.drawImage(img, (cw - dw) / 2, bar, dw, img.naturalHeight * s);
   } else {
     const g = ctx.createLinearGradient(0, 0, cw, ch);
-    g.addColorStop(0, '#11121c');
-    g.addColorStop(1, '#1b1420');
+    g.addColorStop(0, '#121214');
+    g.addColorStop(1, '#171517');
     ctx.fillStyle = g;
     ctx.fillRect(0, bar, cw, ch - bar);
   }
   // Chrome
-  ctx.fillStyle = '#14151d';
+  ctx.fillStyle = '#141416';
   ctx.fillRect(0, 0, cw, bar);
   ctx.fillStyle = 'rgba(255,255,255,0.06)';
   ctx.fillRect(0, bar - 1, cw, 1);
@@ -118,7 +118,7 @@ function composeScreen(img: HTMLImageElement | null, url: string, width: number)
   roundRect(ctx, (cw - pw) / 2, bar * 0.2, pw, bar * 0.6, bar * 0.3);
   ctx.fillStyle = 'rgba(255,255,255,0.07)';
   ctx.fill();
-  ctx.fillStyle = 'rgba(237,234,228,0.75)';
+  ctx.fillStyle = 'rgba(237,231,221,0.75)';
   ctx.font = `500 ${Math.round(bar * 0.32)}px Satoshi, system-ui, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -136,8 +136,8 @@ function backTexture(): THREE.CanvasTexture {
   c.height = Math.round(512 / (SCREEN_W / SCREEN_H));
   const ctx = c.getContext('2d')!;
   const g = ctx.createRadialGradient(c.width / 2, c.height / 2, 10, c.width / 2, c.height / 2, c.width * 0.7);
-  g.addColorStop(0, '#1a1218');
-  g.addColorStop(1, '#07080d');
+  g.addColorStop(0, '#151315');
+  g.addColorStop(1, '#09090b');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, c.width, c.height);
   // The Divora mark: a stem and an eclipse crescent bowl.
@@ -145,12 +145,12 @@ function backTexture(): THREE.CanvasTexture {
   ctx.save();
   ctx.translate(c.width / 2 - s * 0.38, c.height / 2 - s / 2);
   ctx.scale(s / 100, s / 100);
-  ctx.fillStyle = '#edeae4';
+  ctx.fillStyle = '#ede7dd';
   ctx.fillRect(0, 0, 20, 100);
   const grad = ctx.createLinearGradient(25, 0, 75, 100);
-  grad.addColorStop(0, '#FFD27A');
-  grad.addColorStop(0.45, '#FF8A3D');
-  grad.addColorStop(1, '#FF3D1F');
+  grad.addColorStop(0, '#E3BF86');
+  grad.addColorStop(0.45, '#c98a55');
+  grad.addColorStop(1, '#A9532F');
   ctx.fillStyle = grad;
   ctx.beginPath();
   ctx.arc(25.5, 50, 50, -Math.PI / 2, Math.PI / 2);
@@ -204,8 +204,8 @@ export class GlassBrowser {
       uniforms: {
         uTime: { value: 0 },
         uSpin: { value: 0 },
-        uGold: { value: new THREE.Color('#ffd27a') },
-        uEmber: { value: new THREE.Color('#ff3d1f') },
+        uGold: { value: new THREE.Color('#ebc995') },
+        uEmber: { value: new THREE.Color('#b8602f') },
       },
     });
     this.glass = new THREE.Mesh(new RoundedBoxGeometry(W, H, D, 5, 0.07), this.glassMat);
@@ -229,7 +229,7 @@ export class GlassBrowser {
         transparent: true,
         depthWrite: false,
         ...ADDITIVE,
-        uniforms: { uGold: { value: new THREE.Color('#ffb35a') }, uEmber: { value: new THREE.Color('#ff3d1f') }, uPulse: { value: 0 } },
+        uniforms: { uGold: { value: new THREE.Color('#d6a06a') }, uEmber: { value: new THREE.Color('#b8602f') }, uPulse: { value: 0 } },
       }),
     );
     this.aura.position.z = -0.6;

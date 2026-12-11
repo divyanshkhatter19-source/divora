@@ -63,8 +63,8 @@ void main() {
   gl_PointSize = uSize * (0.6 + 0.4 * kIn) * (1.0 - 0.45 * kOut) * uScale / -mv.z;
 
   // True photo colours at rest; gold while gathering, glowing ember while burning away.
-  vec3 gold = vec3(1.0, 0.82, 0.48);
-  vec3 ember = vec3(1.0, 0.33, 0.12);
+  vec3 gold = vec3(0.93, 0.79, 0.56);
+  vec3 ember = vec3(0.78, 0.4, 0.2);
   vec3 c = mix(aColor, gold, (1.0 - kIn) * 0.9);
   c = mix(c, mix(gold, ember, kOut), smoothstep(0.0, 0.25, kOut));
   vColor = c;

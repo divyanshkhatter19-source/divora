@@ -34,11 +34,11 @@ export class World {
 
   constructor(private canvas: HTMLCanvasElement, q: Quality) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: q.antialias, alpha: false, stencil: false, powerPreference: 'high-performance' });
-    this.renderer.setClearColor('#05060a', 1);
+    this.renderer.setClearColor('#08080a', 1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.pr = q.dpr;
     this.renderer.setPixelRatio(this.pr);
-    this.heroScene.background = new THREE.Color('#05060a');
+    this.heroScene.background = new THREE.Color('#08080a');
 
     this.backdrop = new Backdrop(q.tier === 'low' ? 500 : 1100);
     this.heroScene.add(this.backdrop.group);
