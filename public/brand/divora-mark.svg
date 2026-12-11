@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Divora">
   <defs><linearGradient id="dv-m" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#FFD27A"/>
-    <stop offset=".45" stop-color="#FF8A3D"/>
-    <stop offset="1" stop-color="#FF3D1F"/>
+    <stop offset="0" stop-color="#E3BF86"/>
+    <stop offset=".45" stop-color="#C98A55"/>
+    <stop offset="1" stop-color="#A9532F"/>
   </linearGradient></defs>
   
   <g transform="translate(12.25 0)">
-    <path fill="#EDEAE4" d="M0 0H20V100H0Z"/>
+    <path fill="#EDE7DD" d="M0 0H20V100H0Z"/>
     <path fill-rule="evenodd" fill="url(#dv-m)" d="M25.5 0A50 50 0 0 1 25.5 100ZM25.5 17.6A33.5 33.5 0 0 1 25.5 82.4Z"/>
   </g>
 </svg>
