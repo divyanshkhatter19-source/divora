@@ -19,17 +19,8 @@ export interface Project {
   glow: string;
 }
 
+/** Tunnel order: Bake Hugs, CreatorOps, then AmBEr. */
 export const projects: Project[] = [
-  {
-    id: 'amber',
-    name: 'AmBEr',
-    type: 'EdTech platform',
-    description:
-      'Chemistry you can see, for Class 11 and 12 students preparing for CBSE, JEE and NEET. A 3D intro, rotating molecules, a Molecule Lab that builds molecules from a formula, chapter-wise interactive modules and quick quizzes.',
-    url: 'https://amber-seven-sigma.vercel.app/',
-    image: 'amber',
-    glow: '#3D5BFF',
-  },
   {
     id: 'bake-hugs',
     name: 'Bake Hugs',
@@ -51,6 +42,16 @@ export const projects: Project[] = [
     image: 'creatorops',
     screens: ['creatorops-calendar', 'creatorops-revenue'],
     glow: '#3E8A6A',
+  },
+  {
+    id: 'amber',
+    name: 'AmBEr',
+    type: 'EdTech platform',
+    description:
+      'Chemistry you can see, for Class 11 and 12 students preparing for CBSE, JEE and NEET. A 3D intro, rotating molecules, a Molecule Lab that builds molecules from a formula, chapter-wise interactive modules and quick quizzes.',
+    url: 'https://amber-seven-sigma.vercel.app/',
+    image: 'amber',
+    glow: '#3D5BFF',
   },
 ];
 
