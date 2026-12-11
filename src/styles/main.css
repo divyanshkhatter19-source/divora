@@ -367,7 +367,7 @@ main, .footer, .topbar { position: relative; z-index: 1; }
   .js:not(.reduced) .service__for { display: none; }
 }
 @media (min-width: 900px) {
-  .services__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 4vw; }
+  .services__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 4vw; }
   .layers { order: 2; height: min(64svh, 600px); }
   .layers__rig { --lw: min(36vw, 540px); }
   .service__btn { padding: 22px 0; gap: 18px; }

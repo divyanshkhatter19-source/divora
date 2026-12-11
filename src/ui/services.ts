@@ -103,6 +103,11 @@ export function initServices() {
     const end = l.bottom - g.top - open + lastOpen;
     const spare = Math.max(0, g.height - end - 16);
     stage.style.marginBottom = spare ? `${-Math.round(spare)}px` : '';
+    // Same above: the content sits centred in the pinned screen, so pull the stage up under the
+    // heading by the empty strip above it, keeping a normal gap below the heading.
+    const top = Math.min(l.top, stack.getBoundingClientRect().top) - g.top;
+    const lead = Math.max(0, top - 40);
+    stage.style.marginTop = lead ? `${-Math.round(lead)}px` : '';
   };
 
   new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '100px' }).observe(section);
