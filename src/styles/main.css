@@ -228,7 +228,9 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 .project__visit:hover { background: #fff; transform: translateY(-1px); }
 .project__visit:hover svg { transform: translate(2px, -2px); }
 .project--next .project__name { max-width: 11ch; font-size: clamp(2.3rem, 5.2vw, 4.6rem); }
-.project--next .venom { margin-top: 10px; }
+.project__scroll { margin-top: 12px; display: inline-flex; align-items: center; gap: 14px; font-size: 15px; color: var(--ink-2); text-decoration: none; transition: color 0.2s; }
+.project__scroll:hover { color: var(--ink); }
+.project__scroll i { width: 1px; height: 34px; background: linear-gradient(var(--gold), transparent); animation: dv-drip 2.4s var(--ease-io) infinite; transform-origin: top; }
 .work__progress { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 12px; height: 1px; background: var(--line); }
 .work__progress i { position: absolute; inset: 0; background: var(--corona); transform-origin: left; transform: scaleX(var(--p, 0)); }
 
