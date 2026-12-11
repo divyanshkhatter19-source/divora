@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { state, clamp } from '../state';
 import { onFrame } from '../loop';
-import { projects } from '../data/projects';
+import { projects, HERO_PROJECT } from '../data/projects';
 import type { Quality } from './quality';
 import { ParticleText } from './hero/ParticleText';
 import { GlassBrowser, type Screen } from './hero/GlassBrowser';
@@ -48,8 +48,11 @@ export class World {
 
     const screens: Screen[] = [];
     const host = (u: string) => new URL(u).host;
-    projects.forEach((p) => screens.push({ image: p.image, url: host(p.url) }));
-    projects.forEach((p) => p.screens?.forEach((s) => screens.push({ image: s, url: host(p.url) })));
+    // The hero window opens on HERO_PROJECT; the tunnel keeps the order of the data file.
+    const lead = projects.findIndex((p) => p.id === HERO_PROJECT);
+    const hero = lead > 0 ? [...projects.slice(lead), ...projects.slice(0, lead)] : projects;
+    hero.forEach((p) => screens.push({ image: p.image, url: host(p.url) }));
+    hero.forEach((p) => p.screens?.forEach((s) => screens.push({ image: s, url: host(p.url) })));
     this.browser = new GlassBrowser(screens, q.textureWidth === 1920 ? 1600 : 1024);
     this.heroScene.add(this.browser.group);
 

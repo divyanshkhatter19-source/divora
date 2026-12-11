@@ -53,3 +53,6 @@ export const projects: Project[] = [
     glow: '#3E8A6A',
   },
 ];
+
+/** The project the hero's glass window shows first. */
+export const HERO_PROJECT = 'creatorops';
