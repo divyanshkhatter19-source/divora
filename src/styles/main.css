@@ -128,7 +128,13 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 .webgl-ready .hero__hint { opacity: 1; }
 .hint-touch { display: none; }
 @media (hover: none) { .hint-touch { display: inline; } .hint-desktop { display: none; } }
-.hero__scroll { display: none; }
+/* Scroll cue: the hero's only call to action, inviting people through the whole site. */
+.hero__scroll {
+  display: flex; align-items: center; gap: 12px; position: absolute; left: var(--pad); bottom: max(3svh, 18px);
+  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--mute);
+}
+.hero__scroll i { width: 1px; height: 34px; background: linear-gradient(var(--gold), transparent); animation: dv-drip 2.4s var(--ease-io) infinite; transform-origin: top; }
+@media (max-width: 899px) { .hero__copy { bottom: calc(max(3svh, 18px) + 58px); } }
 
 @media (min-width: 900px) {
   .hero__title { top: max(13svh, 100px); font-size: min(19.5vw, 33svh); }
@@ -136,11 +142,7 @@ main, .footer, .topbar { position: relative; z-index: 1; }
   .hit--browser { left: auto; right: 7vw; top: auto; bottom: 9svh; transform: none; width: min(34vw, 560px); }
   .hero__hint { left: auto; right: 7vw; width: min(34vw, 560px); top: auto; bottom: 4svh; }
   .hero__copy { right: auto; max-width: 46vw; bottom: 10svh; }
-  .hero__scroll {
-    display: flex; align-items: center; gap: 12px; position: absolute; left: 50%; bottom: 4svh; transform: translateX(-50%);
-    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--mute);
-  }
-  .hero__scroll i { width: 1px; height: 34px; background: linear-gradient(var(--gold), transparent); animation: dv-drip 2.4s var(--ease-io) infinite; transform-origin: top; }
+  .hero__scroll { left: 50%; bottom: 4svh; transform: translateX(-50%); }
 }
 @media (max-height: 700px) and (max-width: 899px) { .hero__hint { display: none; } }
 @keyframes dv-drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
