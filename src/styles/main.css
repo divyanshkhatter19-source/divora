@@ -375,7 +375,7 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 }
 
 /* ───────────────────────── 5 · How it works: light path ───────────────────────── */
-.process { position: relative; padding: clamp(110px, 14vw, 190px) 0; }
+.process { position: relative; padding: clamp(36px, 5vw, 72px) 0; scroll-margin-top: 64px; }
 .process h2 { margin: 18px 0 clamp(56px, 8vw, 110px); max-width: 15ch; }
 .path { position: relative; }
 .path__svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -410,7 +410,7 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 
 /* ───────────────────────── Founder ───────────────────────── */
 /* The portrait's dust canvas overhangs the photo; clip it so the page never gets wider than the screen. */
-.about { position: relative; padding: clamp(110px, 14vw, 190px) 0 clamp(36px, 5vw, 72px); overflow-x: clip; }
+.about { position: relative; padding: clamp(36px, 5vw, 72px) 0; overflow-x: clip; scroll-margin-top: 64px; }
 .about__grid { display: grid; gap: 40px; }
 /* The founder portrait: a cut-out photo, replaced by the 3D particle portrait when WebGL runs. */
 .portrait { position: relative; margin: 0 auto; width: min(100%, 460px); aspect-ratio: 4 / 5; }

@@ -88,10 +88,32 @@ export function initServices() {
     stack.addEventListener('pointerleave', () => (tilt.tx = tilt.ty = 0));
   }
 
+  // The pinned stage is a full screen tall, but its content is shorter. Pull the next section up
+  // over that empty strip, so "How it works" follows right after the list once the stage ends.
+  const grid = section.querySelector<HTMLElement>('.services__grid')!;
+  const list = section.querySelector<HTMLElement>('.services__list')!;
+  const bodies = items.map((li) => li.querySelector<HTMLElement>('.service__body')!);
+  const trim = () => {
+    if (!scrolly) return;
+    const g = grid.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    const open = active >= 0 ? bodies[active].offsetHeight : 0;
+    const lastOpen = bodies[n - 1].scrollHeight + (active === n - 1 ? 0 : 18);
+    // Where the list ends at the end of the stage, when the last service is open.
+    const end = l.bottom - g.top - open + lastOpen;
+    const spare = Math.max(0, g.height - end - 16);
+    stage.style.marginBottom = spare ? `${-Math.round(spare)}px` : '';
+  };
+
   new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '100px' }).observe(section);
-  new ResizeObserver(measure).observe(rig);
+  new ResizeObserver(() => {
+    measure();
+    trim();
+  }).observe(rig);
   measure();
   place();
+  trim();
+  document.fonts.ready.then(trim);
 
   onFrame((_, dt) => {
     if (!visible) return;
