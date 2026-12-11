@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Divora · Website Design Studio · You imagine it. We build it.</title>
+    <meta name="description" content="Divora designs and builds premium websites: business websites, portfolios, online stores and menus, and web apps. Tell us your idea on WhatsApp and get your website in about a week." />
+    <meta name="theme-color" content="#05060A" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Divora" />
+    <meta property="og:title" content="Divora · You imagine it. We build it." />
+    <meta property="og:description" content="Website Design Studio. Business websites, portfolios, online stores and menus, and web apps." />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Runs before first paint: decides on the opening reveal and the work view.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) d.classList.add('reduced');
+        try {
+          if (!reduce && !sessionStorage.getItem('dv-intro')) {
+            d.classList.add('intro');
+            d.style.setProperty('--diag', Math.hypot(innerWidth, innerHeight) / Math.SQRT2 + 'px');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#order">Skip to the order form</a>
+
+    <!-- Goo filter for the venom buttons -->
+    <svg class="sr-only" aria-hidden="true" focusable="false" width="0" height="0">
+      <filter id="venom-goo" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </svg>
+
+    <div class="intro-ring" aria-hidden="true"></div>
+
+    <div class="stage">
+      <canvas id="world" aria-hidden="true"></canvas>
+
+      <header class="topbar">
+        <a class="topbar__logo" href="#top" aria-label="Divora, back to top">
+          <img src="/brand/divora-wordmark.svg" alt="" width="112" height="18" />
+        </a>
+        <nav class="topbar__nav" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#process">How it works</a>
+          <a href="#about">About</a>
+        </nav>
+        <a class="topbar__order" href="#order">Order <span class="hide-sm">your website</span></a>
+      </header>
+
+      <main id="top">
+        <!-- 1 · Hero -->
+        <section class="hero" id="hero" aria-labelledby="hero-title">
+          <h1 class="hero__title" id="hero-title"><span>Divora</span></h1>
+          <div class="hero__copy">
+            <p class="hero__descriptor">Website Design Studio</p>
+            <p class="hero__tagline">You <em>imagine</em> it. We <em>build</em> it.</p>
+            <a class="venom" href="#order">Let's build it.</a>
+          </div>
+          <figure class="hero__still" aria-hidden="true">
+            <img src="/work/amber-1024.jpg" width="1024" height="640" alt="" loading="lazy" decoding="async" />
+          </figure>
+          <button class="hit hit--word" type="button" aria-label="Scatter the Divora letters"></button>
+          <button class="hit hit--browser" type="button" aria-label="Spin the glass window to see another project"></button>
+          <p class="hero__hint" aria-hidden="true"><span class="hint-desktop">Flick the window</span><span class="hint-touch">Swipe the window</span></p>
+          <a class="hero__scroll" href="#work"><span>Scroll into the work</span><i aria-hidden="true"></i></a>
+        </section>
+
+        <!-- 2 · Rift (scroll distance for the transition) -->
+        <div class="rift-space" aria-hidden="true"></div>
+
+        <!-- 3 · Selected work -->
+        <section class="work" id="work" aria-labelledby="work-title">
+          <div class="work__stage">
+            <div class="work__head">
+              <p class="eyebrow">Selected work</p>
+              <h2 class="work__title" id="work-title">Built, live, <em>working.</em></h2>
+              <button class="work__toggle" type="button" aria-pressed="false">
+                <span class="when-tunnel">View as list</span><span class="when-list">View the tunnel</span>
+              </button>
+            </div>
+            <ol class="work__list">
+              <!--work-items-->
+              <li class="project project--next" data-index="next">
+                <div class="project__copy">
+                  <p class="project__num" aria-hidden="true">Next</p>
+                  <h3 class="project__name">Your website could be next.</h3>
+                  <p class="project__desc">Tell us the idea. We'll design it, build it and put it live.</p>
+                  <a class="venom" href="#order">Let's build it.</a>
+                </div>
+              </li>
+            </ol>
+            <div class="work__progress" aria-hidden="true"><i></i></div>
+          </div>
+        </section>
+
+        <!-- 4 · Services (full build in the next pass) -->
+        <section class="services" id="services" aria-labelledby="services-title">
+          <div class="wrap">
+            <p class="eyebrow">What we build</p>
+            <h2 id="services-title">Four kinds of website. <em>One standard.</em></h2>
+            <ul class="services__list">
+              <li><h3>Business websites</h3><p>Present your business with confidence.</p></li>
+              <li><h3>Portfolios</h3><p>Show your best work in one place.</p></li>
+              <li><h3>Online stores and menus</h3><p>Help customers browse and choose.</p></li>
+              <li><h3>Web apps</h3><p>Custom tools for the way you work.</p></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 5 · How it works (full build in the next pass) -->
+        <section class="process" id="process" aria-labelledby="process-title">
+          <div class="wrap">
+            <p class="eyebrow">How it works</p>
+            <h2 id="process-title">From idea to live <em>in about a week.</em></h2>
+            <ol class="process__list">
+              <li><h3>Send your idea</h3></li>
+              <li><h3>We discuss it and agree on a price</h3></li>
+              <li><h3>You review the design</h3></li>
+              <li><h3>Your website goes live</h3></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- About (full build in the next pass) -->
+        <section class="about" id="about" aria-labelledby="about-title">
+          <div class="wrap">
+            <p class="eyebrow">The founder</p>
+            <h2 id="about-title">Divyansh Khatter</h2>
+          </div>
+        </section>
+
+        <!-- 6 · Order (full form in the next pass) -->
+        <section class="order" id="order" aria-labelledby="order-title" tabindex="-1">
+          <div class="wrap">
+            <p class="eyebrow">Order your website</p>
+            <h2 id="order-title">Tell us your idea.</h2>
+            <p>The order form arrives in the next pass. Until then: <a href="https://wa.me/919982544221">WhatsApp +91 99825 44221</a></p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="wrap">
+          <p>© 2026 Divora. You imagine it. We build it.</p>
+          <p><a href="https://wa.me/919982544221">+91 99825 44221</a></p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
