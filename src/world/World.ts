@@ -86,12 +86,19 @@ export class World {
   }
 
   // ── Sizing & layout ────────────────────────────────────────
+  private maxH = 0;
+
   private resize() {
     const w = this.canvas.clientWidth;
-    const h = this.canvas.clientHeight;
     const widthChanged = Math.abs(w - this.w) > 1;
-    // Ignore small height changes from mobile browser bars so the scene does not jump.
-    if (!widthChanged && Math.abs(h - this.h) < 140 && this.ready) return;
+    // Phones: the browser bars hide on scroll and the screen gets taller. Size the canvas to the
+    // tallest the screen has been (never shrinking), so the scene always reaches the bottom edge
+    // and does not jump when the bars come back.
+    if (widthChanged) this.maxH = 0;
+    this.maxH = Math.max(this.maxH, window.innerHeight, document.documentElement.clientHeight, largeViewportHeight());
+    this.canvas.style.height = `${this.maxH}px`;
+    const h = this.maxH;
+    if (!widthChanged && h === this.h && this.ready) return;
     this.w = w;
     this.h = h;
     this.renderer.setSize(w, h, false);
@@ -103,7 +110,8 @@ export class World {
     this.heroCam.updateProjectionMatrix();
     this.wpp = (2 * HERO_Z * Math.tan(THREE.MathUtils.degToRad(this.heroCam.fov / 2))) / h;
     this.tunnel.resize(w, h);
-    if (this.ready) this.layout(widthChanged);
+    // The pixel-to-world scale depends on the height, so the hero word is re-fitted on any change.
+    if (this.ready) this.layout(true);
   }
 
   /** Places the 3D hero exactly where the CSS layout puts the title and the window. */
@@ -271,4 +279,15 @@ export class World {
       this.rift.setSize(Math.floor(this.w * this.pr), Math.floor(this.h * this.pr));
     }
   }
+}
+
+/** Height of the screen with the mobile browser bars hidden (100lvh), where supported. */
+function largeViewportHeight() {
+  if (!CSS.supports('height', '100lvh')) return 0;
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  const h = probe.offsetHeight;
+  probe.remove();
+  return h;
 }

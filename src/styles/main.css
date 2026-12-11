@@ -30,7 +30,7 @@
 
 /* ───────────────────────── Base ───────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--void); color: var(--ink); -webkit-text-size-adjust: 100%; }
+html { background: var(--void); color: var(--ink); -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 body {
@@ -407,7 +407,8 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 }
 
 /* ───────────────────────── Founder ───────────────────────── */
-.about { position: relative; padding: clamp(110px, 14vw, 190px) 0; }
+/* The portrait's dust canvas overhangs the photo; clip it so the page never gets wider than the screen. */
+.about { position: relative; padding: clamp(110px, 14vw, 190px) 0; overflow-x: clip; }
 .about__grid { display: grid; gap: 40px; }
 /* The founder portrait: a cut-out photo, replaced by the 3D particle portrait when WebGL runs. */
 .portrait { position: relative; margin: 0 auto; width: min(100%, 460px); aspect-ratio: 4 / 5; }
