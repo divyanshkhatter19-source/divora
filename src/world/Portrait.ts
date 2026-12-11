@@ -207,11 +207,15 @@ export class Portrait {
     this.vOut = ease(this.vOut, tOut);
     this.figure.style.setProperty('--life', (this.vIn * (1 - this.vOut)).toFixed(3));
 
-    // Hand-over: the still HD photo takes over once the dust has landed, and hands back
-    // to the particles the moment the portrait starts to leave.
-    const photo = smooth(0.9, 1, this.vIn) * (1 - smooth(0, 0.035, this.vOut));
+    // Hand-over between the landed dust and the still HD photo. The two never fade at the same
+    // time (two half-transparent layers would let the ring behind show through): arriving, the
+    // photo comes in fully under the dust, then the dust fades off it; leaving, the dust comes
+    // back fully over the photo, then the photo goes from under it.
+    const photo = smooth(0.9, 0.95, this.vIn) * (1 - smooth(0.015, 0.035, this.vOut));
     this.photo.style.opacity = photo.toFixed(3);
-    const fade = 1 - photo;
+    const dustIn = 1 - smooth(0.95, 1, this.vIn);
+    const dustOut = smooth(0, 0.015, this.vOut);
+    const fade = 1 - (1 - dustIn) * (1 - dustOut);
 
     const idle = fade < 0.002 || this.vIn < 0.002 || this.vOut > 0.998;
     if (idle) {
