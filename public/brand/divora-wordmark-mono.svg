@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418.4 67" role="img" aria-label="Divora">
   <defs><linearGradient id="dv-g" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#E3BF86"/>
-    <stop offset=".45" stop-color="#C98A55"/>
-    <stop offset="1" stop-color="#A9532F"/>
+    <stop offset="0" stop-color="#E6D2A8"/>
+    <stop offset=".45" stop-color="#C9A86C"/>
+    <stop offset="1" stop-color="#A07C45"/>
   </linearGradient></defs>
   <path fill-rule="evenodd" fill="currentColor" d="M37.10 67L4.80 67L4.80 0L37.10 0Q53.30 0 62.75 8.90Q72.20 17.80 72.20 33.50Q72.20 49.20 62.75 58.10Q53.30 67 37.10 67M37.10 13.50L19.80 13.50L19.80 53.50L37.10 53.50Q47.70 53.50 51.95 49.35Q56.20 45.20 56.20 33.50Q56.20 21.80 51.95 17.65Q47.70 13.50 37.10 13.50"/>
   <path fill-rule="evenodd" fill="currentColor" d="M99.70 0L99.70 67L84.70 67L84.70 0"/>

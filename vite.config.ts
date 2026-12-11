@@ -35,8 +35,29 @@ function workList(): Plugin {
   };
 }
 
+/** Puts the stylesheet straight into the page, so first paint does not wait for another request. */
+function inlineCss(): Plugin {
+  return {
+    name: 'divora-inline-css',
+    apply: 'build',
+    enforce: 'post',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        if (!ctx.bundle) return html;
+        return html.replace(/<link rel="stylesheet" crossorigin href="\/(assets\/[^"]+\.css)">/g, (tag, file: string) => {
+          const asset = ctx.bundle![file];
+          if (!asset || asset.type !== 'asset') return tag;
+          delete ctx.bundle![file];
+          return `<style>${String(asset.source)}</style>`;
+        });
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [workList()],
+  plugins: [workList(), inlineCss()],
   build: {
     target: 'es2020',
     cssCodeSplit: true,

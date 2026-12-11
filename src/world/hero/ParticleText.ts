@@ -147,9 +147,9 @@ export class ParticleText {
         uMouse: { value: this.mouse },
         uOrigin: { value: new THREE.Vector3() },
         uRes: { value: new THREE.Vector2(1, 1) },
-        uInk: { value: new THREE.Color('#f1ebe1') },
-        uGold: { value: new THREE.Color('#ebc995') },
-        uEmber: { value: new THREE.Color('#b8602f') },
+        uInk: { value: new THREE.Color('#f3eee4') },
+        uGold: { value: new THREE.Color('#eadbb8') },
+        uEmber: { value: new THREE.Color('#a8854c') },
       },
     });
     this.points = new THREE.Points(this.geometry, this.material);

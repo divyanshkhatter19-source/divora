@@ -21,7 +21,7 @@ varying float vSeed;
 void main() {
   float d = length(gl_PointCoord - 0.5);
   float a = (1.0 - smoothstep(0.0, 0.5, d)) * vTw * (0.35 + vSeed * 0.65);
-  vec3 col = mix(vec3(0.8, 0.82, 0.88), vec3(0.95, 0.82, 0.62), step(0.8, vSeed));
+  vec3 col = mix(vec3(0.78, 0.83, 0.94), vec3(0.95, 0.88, 0.72), step(0.8, vSeed));
   gl_FragColor = vec4(col * a, a);
   #include <colorspace_fragment>
 }
@@ -81,10 +81,10 @@ function nebulaTexture() {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, c.width, c.height);
   };
-  blob(380, 70, 230, 'rgba(52, 54, 66, 0.42)');
-  blob(110, 250, 200, 'rgba(170, 96, 52, 0.13)');
-  blob(300, 180, 160, 'rgba(227, 191, 134, 0.06)');
-  blob(60, 40, 160, 'rgba(46, 52, 70, 0.24)');
+  blob(380, 70, 230, 'rgba(38, 48, 76, 0.42)');
+  blob(110, 250, 200, 'rgba(164, 128, 72, 0.13)');
+  blob(300, 180, 160, 'rgba(230, 210, 168, 0.06)');
+  blob(60, 40, 160, 'rgba(34, 50, 92, 0.24)');
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;

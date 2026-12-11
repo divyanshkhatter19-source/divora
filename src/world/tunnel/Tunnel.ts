@@ -47,7 +47,7 @@ void main() {
     float halo = exp(-d * 4.5);
     float ang = atan(e.y, e.x);
     float flick = 0.75 + 0.25 * sin(ang * 3.0 + uTime * 1.4);
-    vec3 base = mix(vec3(0.02, 0.02, 0.024), vec3(0.06, 0.04, 0.03), (1.0 - smoothstep(-0.6, 0.6, e.y)));
+    vec3 base = mix(vec3(0.018, 0.02, 0.03), vec3(0.055, 0.048, 0.036), (1.0 - smoothstep(-0.6, 0.6, e.y)));
     img = base + mix(uGold, uEmber, smoothstep(-0.25, 0.25, e.x + 0.1 * sin(uTime))) * ring * flick * 1.2 + uEmber * halo * 0.12;
     // A faint wireframe of a site waiting to be built.
     vec2 g = abs(fract(iuv * vec2(12.0, 8.0)) - 0.5);
@@ -60,7 +60,7 @@ void main() {
     float sheen = smoothstep(0.0, 0.6, 1.0 - abs(iuv.x + iuv.y - 0.6 - uHover * 0.4 - fract(uTime * 0.05) * 0.2)) * 0.06;
     img += sheen;
   } else {
-    img = vec3(0.04, 0.041, 0.046) + 0.03 * sin(uTime * 2.0 + iuv.x * 6.0);
+    img = vec3(0.035, 0.04, 0.052) + 0.03 * sin(uTime * 2.0 + iuv.x * 6.0);
   }
 
   float out_ = max(sd, 0.0);
@@ -113,7 +113,7 @@ void main() {
   float across = 1.0 - abs(vUv.x - 0.5) * 2.0;
   float along = smoothstep(0.0, 0.35, vUv.y) * (1.0 - smoothstep(0.75, 1.0, vUv.y));
   float a = across * across * along * vFade * (0.6 + uVel * 0.7);
-  vec3 cool = vec3(0.74, 0.77, 0.84);
+  vec3 cool = vec3(0.72, 0.78, 0.9);
   vec3 col = vSeed > 0.86 ? uGold : (vSeed > 0.78 ? uEmber : cool);
   gl_FragColor = vec4(col * a, 0.0);
   #include <colorspace_fragment>
@@ -187,15 +187,15 @@ export class Tunnel {
   private vel = 0;
   private ray = new THREE.Raycaster();
   private ndc = new THREE.Vector2();
-  private gold = new THREE.Color('#ebc995');
-  private ember = new THREE.Color('#b8602f');
+  private gold = new THREE.Color('#eadbb8');
+  private ember = new THREE.Color('#a8854c');
   private tex = new THREE.TextureLoader();
   private aspect = 1;
   private worldW = 1;
   private wide = true;
 
   constructor(projects: Project[], private q: Quality) {
-    this.scene.background = new THREE.Color('#08080a');
+    this.scene.background = new THREE.Color('#07080c');
 
     // Streaks of light: one instanced draw call.
     const n = q.streaks;
@@ -234,7 +234,7 @@ export class Tunnel {
       depthWrite: false,
       side: THREE.BackSide,
       ...ADDITIVE,
-      uniforms: { uCamZ: { value: 0 }, uVel: { value: 0 }, uTint: { value: new THREE.Color('#8e97a8').lerp(this.gold, 0.25) } },
+      uniforms: { uCamZ: { value: 0 }, uVel: { value: 0 }, uTint: { value: new THREE.Color('#8a99bc').lerp(this.gold, 0.25) } },
     });
     this.walls = new THREE.Mesh(new THREE.CylinderGeometry(RADIUS * 1.25, RADIUS * 1.25, 100, 48, 1, true), this.wallMat);
     this.walls.rotation.x = Math.PI / 2;
@@ -274,7 +274,7 @@ export class Tunnel {
           uTime: { value: 0 },
           uHover: { value: 0 },
           uVel: { value: 0 },
-          uGlow: { value: new THREE.Color(proj ? proj.glow : '#c98a55').lerp(this.gold, 0.15) },
+          uGlow: { value: new THREE.Color(proj ? proj.glow : '#c9a86c').lerp(this.gold, 0.15) },
           uGold: { value: this.gold },
           uEmber: { value: this.ember },
         },
@@ -290,6 +290,12 @@ export class Tunnel {
     return this.panels.length;
   }
 
+  /** Panel width on narrow screens: 90% of the width, but never taller than 30% of the screen,
+   *  so short phones keep room below it for the project's full description. */
+  private narrowW(visW: number, visH: number) {
+    return Math.min(visW * 0.9, visH * 0.3 * 1.6);
+  }
+
   resize(w: number, h: number) {
     this.aspect = w / h;
     this.camera.aspect = this.aspect;
@@ -301,7 +307,7 @@ export class Tunnel {
       this.camera.clearViewOffset();
     } else {
       // Narrow screens: move the vanishing point up behind the panel, leaving the lower half for the text.
-      const phPx = ((visW * 0.9) / 1.6 / visH) * h;
+      const phPx = (this.narrowW(visW, visH) / 1.6 / visH) * h;
       const centre = Math.max(0.17 * h, 140) + phPx / 2;
       this.camera.setViewOffset(w, h, 0, h / 2 - centre, w, h);
     }
@@ -313,7 +319,7 @@ export class Tunnel {
         pn.base.set(visW * 0.5 - pw / 2 - visW * 0.06, visH * 0.02, -i * SPACING);
         pn.side = 1;
       } else {
-        pw = visW * 0.9;
+        pw = this.narrowW(visW, visH);
         pn.base.set(0, 0, -i * SPACING);
         pn.side = i % 2 ? -1 : 1;
       }

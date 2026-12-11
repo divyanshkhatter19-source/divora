@@ -47,7 +47,7 @@ void main() {
   float edge = exp(-edgeD * 70.0) * (1.0 - inside) * live;
   float core = exp(-edgeD * 400.0) * (1.0 - inside) * live;
   float spark = step(0.985, hash(floor(t * 220.0) + floor(uTime * 12.0))) * exp(-edgeD * 25.0) * live * (1.0 - inside);
-  vec3 glow = vec3(0.86, 0.5, 0.26) * edge * 1.1 + vec3(1.0, 0.93, 0.8) * core * 1.6 + vec3(0.95, 0.8, 0.56) * spark;
+  vec3 glow = vec3(0.76, 0.6, 0.36) * edge * 1.1 + vec3(1.0, 0.96, 0.88) * core * 1.6 + vec3(0.95, 0.87, 0.7) * spark;
 
   gl_FragColor = vec4(mix(hero, tun, inside) + glow, 1.0);
   #include <colorspace_fragment>
