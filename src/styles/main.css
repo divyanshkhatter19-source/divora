@@ -414,9 +414,8 @@ main, .footer, .topbar { position: relative; z-index: 1; }
   box-shadow: 0 0 0 1px rgba(255, 226, 170, 0.5), 0 0 40px 6px rgba(255, 138, 61, 0.35), 0 0 120px 30px rgba(255, 61, 31, 0.2), inset 0 0 60px 8px rgba(255, 138, 61, 0.18);
   opacity: calc(0.25 + var(--life, 1) * 0.75); transform: scale(calc(0.92 + var(--life, 1) * 0.08));
 }
-.portrait__img { position: relative; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.6s; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6)); }
+.portrait__img { position: relative; width: 100%; height: 100%; object-fit: contain; }
 .portrait__canvas { position: absolute; left: -30%; top: -10%; width: 160%; height: 120%; pointer-events: none; display: block; }
-.portrait.is-particles .portrait__img { opacity: 0; }
 .portrait__caption { position: absolute; left: 0; right: 0; bottom: -6px; display: grid; justify-items: center; gap: 4px; text-align: center; opacity: calc(0.3 + var(--life, 1) * 0.7); }
 .portrait__name { font: 600 clamp(1.2rem, 2vw, 1.5rem)/1 var(--display); }
 .portrait__role { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }

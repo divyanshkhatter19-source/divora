@@ -4,74 +4,71 @@ import { onFrame } from '../loop';
 import type { Quality } from './quality';
 
 /**
- * The founder as a 3D particle portrait. Each particle takes its colour from the photo and its
- * depth from a depth map built from the photo, so the portrait has real relief when it turns.
- * Scrolling in, gold dust gathers into the portrait from the bottom up; scrolling out, it
- * disintegrates left to right into drifting embers. Scrolling back reverses both.
+ * The founder portrait. Once formed it is the full-resolution photo, perfectly still.
+ * Particles only play in the transitions: scrolling in, gold dust gathers into the photo's
+ * exact layout and hands over to the photo; scrolling out, the photo hands back to the
+ * particles, which disintegrate left to right into drifting embers. Scrolling back reverses both.
+ * During those transitions each particle has depth (from a depth map built from the photo),
+ * so the dust moves through real 3D space; at rest every particle lies flat where its pixel is.
  */
 
-const DATA = '/founder/founder-particles.png'; // 256×640: colour+alpha on top, depth (R) and rim (G) below
+const DATA = '/founder/founder-particles.png'; // 256×640: colour+alpha on top, depth (R) below
 const GW = 256;
 const GH = 320;
 const WORLD_H = 4; // portrait height in world units
 const WORLD_W = (WORLD_H * GW) / GH;
-const DEPTH = 0.95;
+const DEPTH = 1.1;
 const FOV = 26;
-/** Canvas overhang around the figure, so dust can drift past the portrait's edges. */
+/** Canvas overhang around the figure, so dust can travel past the portrait's edges. */
 const PAD_X = 0.3;
 const PAD_Y = 0.1;
 
 const VERT = /* glsl */ `
 attribute vec3 aColor;
 attribute vec4 aSeed;   // xyz: random direction, w: random 0..1
-attribute vec3 aInfo;   // x, y: position in the photo (0..1, y up), z: rim light
+attribute vec3 aInfo;   // x, y: position in the photo (0..1, y up), z: depth 0..1
 uniform float uIn;
 uniform float uOut;
 uniform float uTime;
 uniform float uSize;
 uniform float uScale;
-uniform vec2 uMouse;
-uniform float uMouseOn;
+uniform float uDepth;
+uniform float uFade;
 varying vec3 vColor;
 varying float vAlpha;
 
 void main() {
-  vec3 p = position;
+  vec3 p = position;            // flat, exactly where the pixel sits in the photo
+  float z = (aInfo.z - 0.5) * uDepth;
 
-  // Gather: bottom of the portrait first, with a little randomness in the order.
+  // Gather: bottom of the portrait first, a little random in order. Done by uIn = 0.9.
   float dIn = aInfo.y * 0.5 + aSeed.w * 0.3;
-  float kIn = clamp(uIn * 1.8 - dIn, 0.0, 1.0);
+  float kIn = clamp(uIn * 2.0 - dIn, 0.0, 1.0);
   kIn = kIn * kIn * (3.0 - 2.0 * kIn);
-  vec3 cloud = p + aSeed.xyz * (1.6 + aSeed.w * 3.2) + vec3(0.0, -1.2, 0.6);
+  vec3 cloud = p + vec3(0.0, 0.0, z) + aSeed.xyz * (1.6 + aSeed.w * 3.2) + vec3(0.0, -1.2, 0.6);
   float spin = (1.0 - kIn) * (1.5 + aSeed.w * 2.0);
   cloud.xz = mat2(cos(spin), -sin(spin), sin(spin), cos(spin)) * cloud.xz;
   vec3 q = mix(cloud, p, kIn);
 
-  // Disintegrate: a ragged front sweeps left to right; the ash lifts and drifts up and away.
+  // Disintegrate: a ragged front sweeps left to right; the ash lifts out in 3D and drifts away.
   float dOut = aInfo.x * 0.55 + aSeed.w * 0.28 + (1.0 - aInfo.y) * 0.08;
   float kOut = clamp(uOut * 1.9 - dOut, 0.0, 1.0);
   vec3 wind = normalize(vec3(1.0, 0.7, 0.45) + aSeed.xyz * 0.75);
+  q.z += z * smoothstep(0.0, 0.3, kOut);
   q += wind * (kOut * kOut * (2.4 + aSeed.w * 4.5));
   q += vec3(sin(uTime * 1.4 + aSeed.x * 11.0), cos(uTime * 1.2 + aSeed.y * 11.0), sin(uTime + aSeed.z * 7.0)) * 0.12 * kOut;
-
-  // The cursor pushes the particles aside a little while the portrait is whole.
-  vec2 dm = q.xy - uMouse;
-  float r2 = dot(dm, dm);
-  q.xy += normalize(dm + 1e-4) * uMouseOn * 0.28 * exp(-r2 * 7.0) * kIn * (1.0 - kOut);
 
   vec4 mv = modelViewMatrix * vec4(q, 1.0);
   gl_Position = projectionMatrix * mv;
   gl_PointSize = uSize * (0.6 + 0.4 * kIn) * (1.0 - 0.45 * kOut) * uScale / -mv.z;
 
+  // True photo colours at rest; gold while gathering, glowing ember while burning away.
   vec3 gold = vec3(1.0, 0.82, 0.48);
   vec3 ember = vec3(1.0, 0.33, 0.12);
-  // Lift the darkest tones so a black sweater still reads on the black page, and add a warm rim.
-  vec3 c = aColor * 0.9 + vec3(0.075, 0.068, 0.072);
-  c += aInfo.z * vec3(0.7, 0.42, 0.2) * 0.55;
-  c = mix(c, gold, (1.0 - kIn) * 0.9);
-  c = mix(c, mix(gold, ember, kOut), smoothstep(0.0, 0.2, kOut));
+  vec3 c = mix(aColor, gold, (1.0 - kIn) * 0.9);
+  c = mix(c, mix(gold, ember, kOut), smoothstep(0.0, 0.25, kOut));
   vColor = c;
-  vAlpha = smoothstep(0.0, 0.12, kIn) * (0.45 + 0.55 * kIn) * (1.0 - smoothstep(0.3, 1.0, kOut));
+  vAlpha = uFade * smoothstep(0.0, 0.12, kIn) * (0.45 + 0.55 * kIn) * (1.0 - smoothstep(0.3, 1.0, kOut));
 }`;
 
 const FRAG = /* glsl */ `
@@ -79,7 +76,7 @@ varying vec3 vColor;
 varying float vAlpha;
 void main() {
   float d = length(gl_PointCoord - 0.5);
-  float a = (1.0 - smoothstep(0.36, 0.5, d)) * vAlpha;
+  float a = (1.0 - smoothstep(0.4, 0.5, d)) * vAlpha;
   if (a < 0.01) discard;
   gl_FragColor = vec4(vColor, a);
 }`;
@@ -93,20 +90,20 @@ export class Portrait {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
-  private group = new THREE.Group();
   private material: THREE.ShaderMaterial;
   private canvas: HTMLCanvasElement;
+  private photo: HTMLImageElement;
   private visible = false;
   private drawn = false;
   private vIn = 0;
   private vOut = 0;
-  private tilt = { x: 0, y: 0 };
 
   constructor(
     private figure: HTMLElement,
     private q: Quality,
   ) {
     this.canvas = figure.querySelector<HTMLCanvasElement>('.portrait__canvas')!;
+    this.photo = figure.querySelector<HTMLImageElement>('.portrait__img')!;
     this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.setPixelRatio(q.dpr);
@@ -122,11 +119,10 @@ export class Portrait {
         uTime: { value: 0 },
         uSize: { value: 0.02 },
         uScale: { value: 500 },
-        uMouse: { value: new THREE.Vector2(99, 99) },
-        uMouseOn: { value: 0 },
+        uDepth: { value: DEPTH },
+        uFade: { value: 1 },
       },
     });
-    this.scene.add(this.group);
   }
 
   async load() {
@@ -148,21 +144,19 @@ export class Portrait {
     const info: number[] = [];
     for (let gy = 0; gy < GH; gy += step) {
       for (let gx = 0; gx < GW; gx += step) {
-        const jx = gx + (Math.random() - 0.5) * step * 0.35;
-        const jy = gy + (Math.random() - 0.5) * step * 0.35;
-        const x = Math.min(GW - 1, Math.max(0, Math.round(jx)));
-        const y = Math.min(GH - 1, Math.max(0, Math.round(jy)));
+        const x = Math.min(GW - 1, Math.round(gx));
+        const y = Math.min(GH - 1, Math.round(gy));
         const i = (y * GW + x) * 4;
-        if (px[i + 3] < 140) continue;
+        if (px[i + 3] < 128) continue;
         const j = ((y + GH) * GW + x) * 4;
-        const u = jx / GW;
-        const v = 1 - jy / GH;
-        pos.push((u - 0.5) * WORLD_W, (v - 0.5) * WORLD_H, (px[j] / 255 - 0.5) * DEPTH);
+        const u = (gx + 0.5) / GW;
+        const v = 1 - (gy + 0.5) / GH;
+        pos.push((u - 0.5) * WORLD_W, (v - 0.5) * WORLD_H, 0);
         col.push(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255);
         const a = Math.random() * Math.PI * 2;
         const b = Math.acos(Math.random() * 2 - 1);
         seed.push(Math.sin(b) * Math.cos(a), Math.sin(b) * Math.sin(a), Math.cos(b), Math.random());
-        info.push(u, v, px[j + 1] / 255);
+        info.push(u, v, px[j] / 255);
       }
     }
     const geo = new THREE.BufferGeometry();
@@ -172,14 +166,15 @@ export class Portrait {
     geo.setAttribute('aInfo', new THREE.Float32BufferAttribute(info, 3));
     const points = new THREE.Points(geo, this.material);
     points.frustumCulled = false;
-    this.group.add(points);
-    this.material.uniforms.uSize.value = (WORLD_W / GW) * step * 1.9;
+    this.scene.add(points);
+    this.material.uniforms.uSize.value = (WORLD_W / GW) * step * 1.7;
 
     this.resize();
     new ResizeObserver(() => this.resize()).observe(this.figure);
     new IntersectionObserver(([e]) => (this.visible = e.isIntersecting), { rootMargin: '25% 0px' }).observe(this.figure);
-    onFrame((t, dt) => this.frame(t / 1000, dt));
     this.figure.classList.add('is-particles');
+    this.photo.style.opacity = '0';
+    onFrame((t, dt) => this.frame(t / 1000, dt));
   }
 
   private resize() {
@@ -190,12 +185,12 @@ export class Portrait {
     const ch = h * (1 + PAD_Y * 2);
     this.renderer.setSize(cw, ch, false);
     this.camera.aspect = cw / ch;
-    // Frame the portrait so it exactly fills the figure box inside the larger canvas.
+    // Frame the flat portrait so it lands exactly on the photo inside the larger canvas.
     const visH = WORLD_H * (1 + PAD_Y * 2);
     this.camera.position.set(0, 0, visH / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
     this.camera.updateProjectionMatrix();
     this.material.uniforms.uScale.value = (ch * this.renderer.getPixelRatio()) / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
-    this.drawn = false;
+    this.drawn = true; // force one redraw (or clear) after the canvas was resized
   }
 
   private frame(time: number, dt: number) {
@@ -207,31 +202,31 @@ export class Portrait {
     const tIn = 1 - smooth(vh * 0.62, vh * 1.12, mid);
     const tOut = 1 - smooth(-r.height * 0.15, vh * 0.3, mid);
     const k = Math.min(1, dt * 7);
-    this.vIn += (tIn - this.vIn) * k;
-    this.vOut += (tOut - this.vOut) * k;
-    const life = this.vIn * (1 - this.vOut);
-    this.figure.style.setProperty('--life', life.toFixed(3));
+    const ease = (v: number, t: number) => (Math.abs(t - v) < 0.002 ? t : v + (t - v) * k);
+    this.vIn = ease(this.vIn, tIn);
+    this.vOut = ease(this.vOut, tOut);
+    this.figure.style.setProperty('--life', (this.vIn * (1 - this.vOut)).toFixed(3));
 
-    // Mouse: tilt to show the depth, and a gentle push on the particles under the cursor.
-    const pt = state.pointer;
-    const mouse = pt.active && pt.type === 'mouse';
-    const nx = mouse ? clamp((pt.x - (r.left + r.width / 2)) / (state.vw * 0.5), -1, 1) : 0;
-    const ny = mouse ? clamp((pt.y - mid) / (vh * 0.5), -1, 1) : 0;
-    this.tilt.x += (nx - this.tilt.x) * k * 0.5;
-    this.tilt.y += (ny - this.tilt.y) * k * 0.5;
-    this.group.rotation.y = Math.sin(time * 0.45) * 0.16 + this.tilt.x * 0.42;
-    this.group.rotation.x = Math.sin(time * 0.31) * 0.04 + this.tilt.y * 0.14;
+    // Hand-over: the still HD photo takes over once the dust has landed, and hands back
+    // to the particles the moment the portrait starts to leave.
+    const photo = smooth(0.9, 1, this.vIn) * (1 - smooth(0, 0.035, this.vOut));
+    this.photo.style.opacity = photo.toFixed(3);
+    const fade = 1 - photo;
+
+    const idle = fade < 0.002 || this.vIn < 0.002 || this.vOut > 0.998;
+    if (idle) {
+      if (this.drawn) {
+        this.renderer.clear();
+        this.drawn = false;
+      }
+      return;
+    }
     const u = this.material.uniforms;
-    const inside = mouse && pt.x > r.left && pt.x < r.right && pt.y > r.top && pt.y < r.bottom;
-    if (inside) u.uMouse.value.set(((pt.x - r.left) / r.width - 0.5) * WORLD_W, (0.5 - (pt.y - r.top) / r.height) * WORLD_H);
-    u.uMouseOn.value += ((inside ? 1 : 0) - u.uMouseOn.value) * k;
-
-    const blank = this.vIn < 0.002 || this.vOut > 0.998;
-    if (blank && this.drawn === false) return;
     u.uIn.value = this.vIn;
     u.uOut.value = this.vOut;
     u.uTime.value = time;
+    u.uFade.value = fade;
     this.renderer.render(this.scene, this.camera);
-    this.drawn = !blank;
+    this.drawn = true;
   }
 }
