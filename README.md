@@ -35,4 +35,4 @@ colour, so it fits any design.
 
 The order form never sends anything itself. On submit it validates the fields, copies the message,
 and opens `https://wa.me/919982544221?text=…` from inside the click. The visitor presses send in
-WhatsApp. Budget and timeline choices live in `index.html` (search for `name="budget"`).
+WhatsApp. Timeline choices live in `index.html` (search for `name="timeline"`).

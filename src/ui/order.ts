@@ -9,7 +9,6 @@ interface Order {
   business: string;
   type: string;
   details: string;
-  budget: string;
   timeline: string;
   phone: string;
 }
@@ -19,7 +18,6 @@ export function compose(o: Order) {
   const lines = ["Hi Divora! I'd like to order a website.", '', `Name: ${o.name}`];
   if (o.business) lines.push(`Business: ${o.business}`);
   lines.push(`Website type: ${o.type}`, `What I need: ${o.details}`);
-  if (o.budget) lines.push(`Budget: ${o.budget}`);
   if (o.timeline) lines.push(`Timeline: ${o.timeline}`);
   lines.push(`Phone: ${o.phone}`);
   return lines.join('\n');
@@ -67,7 +65,7 @@ export function initOrder() {
   let message = '';
 
   // Optional choices can be cleared by tapping the chosen one again.
-  form.querySelectorAll<HTMLInputElement>('input[name="budget"], input[name="timeline"]').forEach((r) => {
+  form.querySelectorAll<HTMLInputElement>('input[name="timeline"]').forEach((r) => {
     let was = false;
     r.addEventListener('pointerdown', () => (was = r.checked));
     r.addEventListener('click', () => {
@@ -123,7 +121,6 @@ export function initOrder() {
       business: value('business'),
       type,
       details,
-      budget: value('budget'),
       timeline: value('timeline'),
       phone: phone.ok ? phone.value : '',
     });
