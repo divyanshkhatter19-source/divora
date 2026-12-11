@@ -2,14 +2,12 @@
  * Small reactions that make the page feel alive under the hand:
  * - main buttons lean toward the cursor (magnetic),
  * - outline buttons and chips carry a soft light that follows the cursor,
- * - a champagne tag beside the cursor names what the 3D things do,
  * - the closing line in the footer catches the light,
  * - the top bar marks the section in view.
  * The mouse-only parts stay off on touch screens and with reduced motion.
  */
 import { state } from '../state';
 
-const root = document.documentElement;
 const mouseOnly = matchMedia('(hover: hover) and (pointer: fine)');
 const isMouse = (e: PointerEvent) => e.pointerType === 'mouse' && mouseOnly.matches;
 
@@ -92,91 +90,6 @@ function spotlight() {
   sign.addEventListener('pointerleave', () => ((ta = 0), kick()), { passive: true });
 }
 
-/** A champagne tag beside the cursor over the 3D things you can play with. */
-function cursorTag() {
-  if (state.reduced) return;
-  const tag = document.createElement('div');
-  tag.className = 'cursor-tag';
-  tag.setAttribute('aria-hidden', 'true');
-  document.body.append(tag);
-
-  let px = -999;
-  let py = -999;
-  let x = px;
-  let y = py;
-  let shown = false;
-  let held = false;
-  let raf = 0;
-
-  const target = (el: Element | null) => {
-    const t = el?.closest?.<HTMLElement>('[data-cursor]');
-    if (!t) return null;
-    // The hero's hit areas only do something once the 3D world is running.
-    if (t.classList.contains('hit') && !root.classList.contains('webgl-ready')) return null;
-    return t;
-  };
-  const show = (label: string | null) => {
-    const on = !!label && !held;
-    if (label && tag.textContent !== label) tag.textContent = label;
-    if (on === shown) return;
-    if (on && !shown) {
-      // Appear at the cursor rather than gliding in from the last spot.
-      x = px;
-      y = py;
-      place();
-    }
-    shown = on;
-    tag.classList.toggle('is-on', on);
-  };
-  const place = () => (tag.style.translate = `${(x + 18).toFixed(1)}px ${(y + 20).toFixed(1)}px`);
-  const step = () => {
-    raf = 0;
-    x += (px - x) * 0.3;
-    y += (py - y) * 0.3;
-    place();
-    if (Math.abs(px - x) + Math.abs(py - y) > 0.2) raf = requestAnimationFrame(step);
-  };
-
-  document.addEventListener(
-    'pointermove',
-    (e) => {
-      if (!isMouse(e)) return show(null);
-      px = e.clientX;
-      py = e.clientY;
-      const t = target(e.target as Element);
-      show(t ? t.dataset.cursor! : null);
-      if (shown && !raf) raf = requestAnimationFrame(step);
-    },
-    { passive: true },
-  );
-  document.addEventListener('pointerdown', () => ((held = true), show(null)), { passive: true });
-  window.addEventListener(
-    'pointerup',
-    (e) => {
-      held = false;
-      const t = isMouse(e) ? target(document.elementFromPoint(e.clientX, e.clientY)) : null;
-      show(t ? t.dataset.cursor! : null);
-    },
-    { passive: true },
-  );
-  document.documentElement.addEventListener('pointerleave', () => show(null));
-  window.addEventListener('blur', () => show(null));
-  // Scrolling moves the page under a still cursor: check what is under it now.
-  let check = 0;
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!shown || check) return;
-      check = requestAnimationFrame(() => {
-        check = 0;
-        const t = target(document.elementFromPoint(px, py));
-        show(t ? t.dataset.cursor! : null);
-      });
-    },
-    { passive: true },
-  );
-}
-
 /** The top bar marks the section in view. */
 function scrollspy() {
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.topbar__nav a[href^="#"]')];
@@ -215,5 +128,4 @@ export function initInteract() {
   }
   magnetic();
   spotlight();
-  cursorTag();
 }

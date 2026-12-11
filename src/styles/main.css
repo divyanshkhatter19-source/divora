@@ -673,15 +673,6 @@ button.venom { border: 0; }
 .crafted:focus-visible { color: var(--gold); }
 .crafted:active { opacity: 0.7; }
 
-/* A small champagne tag beside the cursor over the 3D things you can play with. */
-.cursor-tag {
-  position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; padding: 8px 13px; border-radius: 99px;
-  font: 600 12px/1 var(--body); letter-spacing: 0.02em; white-space: nowrap; color: var(--void);
-  background: linear-gradient(135deg, #f8eed9, #dcc390); box-shadow: 0 10px 26px -10px rgba(201, 168, 108, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  opacity: 0; transform: scale(0.6); transform-origin: 0 0; transition: opacity 0.25s, transform 0.4s var(--ease-out); will-change: translate;
-}
-.cursor-tag.is-on { opacity: 1; transform: none; }
-
 /* The closing line catches the light where the cursor is. */
 .footer__sign { --sx: 50%; --sy: 50%; --sa: 0; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) and (height: 1lh) {

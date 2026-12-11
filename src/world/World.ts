@@ -12,6 +12,14 @@ import { RiftPass } from './RiftPass';
 const root = document.documentElement;
 const HERO_Z = 12;
 
+type IdleWindow = Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+/** Runs fn in a quiet moment between frames (within `wait` ms; a plain timer where unsupported). */
+function idle(fn: () => void, wait: number) {
+  const ric = (window as IdleWindow).requestIdleCallback;
+  if (ric) ric(fn, { timeout: wait });
+  else setTimeout(fn, Math.min(wait, 300));
+}
+
 /** One renderer, one canvas, one camera journey: hero → rift → tunnel. */
 export class World {
   private renderer: THREE.WebGLRenderer;
@@ -53,7 +61,8 @@ export class World {
     const hero = lead > 0 ? [...projects.slice(lead), ...projects.slice(0, lead)] : projects;
     hero.forEach((p) => screens.push({ image: p.image, url: host(p.url) }));
     hero.forEach((p) => p.screens?.forEach((s) => screens.push({ image: s, url: host(p.url) })));
-    this.browser = new GlassBrowser(screens, q.textureWidth === 1920 ? 1600 : 1024);
+    // Each finished screen goes to the graphics card in a quiet moment, not in the middle of a turn.
+    this.browser = new GlassBrowser(screens, q.textureWidth === 1920 ? 1600 : 1024, (t) => idle(() => this.renderer.initTexture(t), 1000));
     this.heroScene.add(this.browser.group);
 
     this.tunnel = new Tunnel(projects, q);
@@ -80,8 +89,8 @@ export class World {
       this.text.morphIn(state.reduced);
       this.ready = true;
       root.classList.add('webgl-ready', 'has-particles');
-      const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
-      idle(() => this.browser.preloadAll());
+      // Then the other pages of the glass window load in the background, so every flick is instant.
+      idle(() => this.browser.preloadAll(), 3000);
     });
   }
 
@@ -142,7 +151,12 @@ export class World {
     });
 
     const hit = document.querySelector<HTMLButtonElement>('.hit--browser')!;
+    // Someone reaching for the window: make sure every page is on its way.
+    const warm = () => this.browser.preloadAll();
+    hit.addEventListener('pointerenter', warm, { once: true });
+    hit.addEventListener('focus', warm, { once: true });
     let down = false;
+    let grabbed = false;
     let startX = 0;
     let lastX = 0;
     let lastT = 0;
@@ -154,27 +168,37 @@ export class World {
       startX = lastX = e.clientX;
       startT = lastT = performance.now();
       moved = 0;
-      this.browser.grab();
+      // Pressing holds the window (and catches one that is still coasting), except during a
+      // click-turn: that press may be the next click, so the turn carries on unless it drags.
+      grabbed = !this.browser.turning;
+      if (grabbed) this.browser.grab();
       hit.setPointerCapture(e.pointerId);
     });
     hit.addEventListener('pointermove', (e) => {
       if (!down) return;
+      moved = Math.max(moved, Math.abs(e.clientX - startX));
+      if (!grabbed) {
+        if (moved < 6) return;
+        grabbed = true;
+        this.browser.grab();
+      }
       const now = performance.now();
       const dx = e.clientX - lastX;
       const dt = Math.max(0.008, (now - lastT) / 1000);
       const dRot = (dx / Math.max(120, this.boxBrowser.w)) * Math.PI * 1.3;
       this.browser.rot += dRot;
       this.browser.vel = this.browser.vel * 0.4 + (dRot / dt) * 0.6;
-      moved = Math.max(moved, Math.abs(e.clientX - startX));
       lastX = e.clientX;
       lastT = now;
     });
     const end = (e: PointerEvent) => {
       if (!down) return;
       down = false;
-      // A drag that stopped before release should not keep spinning.
-      if (performance.now() - lastT > 90) this.browser.vel *= 0.2;
-      this.browser.release();
+      if (grabbed) {
+        // A drag that stopped before release should not keep spinning.
+        if (performance.now() - lastT > 90) this.browser.vel *= 0.2;
+        this.browser.release();
+      }
       if (moved < 6 && performance.now() - startT < 350 && e.type === 'pointerup') {
         const r = hit.getBoundingClientRect();
         this.browser.flick(e.clientX < r.left + r.width / 2 ? -1 : 1);
