@@ -26,7 +26,7 @@ colour, so it fits any design.
 ```html
 <a href="https://divora-tau.vercel.app/" target="_blank" rel="noopener"
    style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:inherit;opacity:.75;text-decoration:none">
-  <svg width="12" height="12" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M10 6h10v52H10zM26 6c18 0 30 11 30 26S44 58 26 58v-9c12 0 20-7.5 20-17S38 15 26 15z"/></svg>
+  <svg width="12" height="12" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" transform="translate(12.25 0)"><path d="M0 0H20V100H0Z"/><path fill-rule="evenodd" d="M25.5 0A50 50 0 0 1 25.5 100ZM25.5 17.6A33.5 33.5 0 0 1 25.5 82.4Z"/></g></svg>
   Crafted by Divora
 </a>
 ```
