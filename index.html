@@ -57,7 +57,7 @@
 
       <header class="topbar">
         <a class="topbar__logo" href="#top" aria-label="Divora, back to top">
-          <img src="/brand/divora-wordmark.svg" alt="" width="112" height="18" />
+          <svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418.4 67" width="112" height="17.9" aria-hidden="true" focusable="false"><defs><linearGradient id="wm-g-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6D2A8"/><stop offset=".45" stop-color="#C9A86C"/><stop offset="1" stop-color="#A07C45"/></linearGradient></defs><path class="wm-l" fill-rule="evenodd" fill="#F1ECE2" d="M37.10 67L4.80 67L4.80 0L37.10 0Q53.30 0 62.75 8.90Q72.20 17.80 72.20 33.50Q72.20 49.20 62.75 58.10Q53.30 67 37.10 67M37.10 13.50L19.80 13.50L19.80 53.50L37.10 53.50Q47.70 53.50 51.95 49.35Q56.20 45.20 56.20 33.50Q56.20 21.80 51.95 17.65Q47.70 13.50 37.10 13.50"/><path class="wm-l" fill-rule="evenodd" fill="#F1ECE2" d="M99.70 0L99.70 67L84.70 67L84.70 0"/><path class="wm-l" fill-rule="evenodd" fill="#F1ECE2" d="M185.80 0L158 67L136.60 67L108.80 0L126.90 0L147 51.80L148 51.80L167.80 0"/><path class="wm-ring" fill-rule="evenodd" fill="url(#wm-g-top)" d="M191 33.5a33.5 33.5 0 1 0 67 0a33.5 33.5 0 1 0 -67 0ZM197.03 33.5a22.11 22.11 0 1 0 44.22 0a22.11 22.11 0 1 0 -44.22 0Z"/><path class="wm-l" fill-rule="evenodd" fill="#F1ECE2" d="M283 42.70L283 67L268 67L268 0L305 0Q317.40 0 324.15 5.25Q330.90 10.50 330.90 20.10Q330.90 36.90 312 38.70L312 39.50Q316.20 40.60 318.45 42.80Q320.70 45 322.80 49L332.50 67L315.10 67L305.90 49.60Q303.80 45.60 301.20 44.15Q298.60 42.70 292.90 42.70L283 42.70M304.90 13.50L283 13.50L283 31.40L304.90 31.40Q310.40 31.40 312.80 29.45Q315.20 27.50 315.20 22.40Q315.20 17.50 312.75 15.50Q310.30 13.50 304.90 13.50"/><path class="wm-l" fill-rule="evenodd" fill="#F1ECE2" d="M361.90 52.20L355.50 67L338.70 67L368 0L389.40 0L418.90 67L401.70 67L395.40 52.20L361.90 52.20M378.10 13.70L374 24.10L367.70 38.70L389.60 38.70L383.30 24.10L379.20 13.70"/></svg>
         </a>
         <nav class="topbar__nav" aria-label="Main">
           <a href="#work">Work</a>
@@ -79,8 +79,8 @@
           <figure class="hero__still" aria-hidden="true">
             <img src="/work/creatorops-1024.jpg" width="1024" height="640" alt="" loading="lazy" decoding="async" />
           </figure>
-          <button class="hit hit--word" type="button" aria-label="Scatter the Divora letters"></button>
-          <button class="hit hit--browser" type="button" aria-label="Spin the glass window to see another project"></button>
+          <button class="hit hit--word" type="button" aria-label="Scatter the Divora letters" data-cursor="Scatter"></button>
+          <button class="hit hit--browser" type="button" aria-label="Spin the glass window to see another project" data-cursor="Flick"></button>
           <p class="hero__hint" aria-hidden="true"><span class="hint-desktop">Flick the window</span><span class="hint-touch">Swipe the window</span></p>
           <a class="hero__scroll" href="#work"><span>Scroll into the work</span><i aria-hidden="true"></i></a>
         </section>
@@ -121,7 +121,7 @@
           </div>
           <div class="services__stage">
             <div class="wrap services__grid">
-              <div class="layers" aria-hidden="true">
+              <div class="layers" aria-hidden="true" data-cursor="Next">
                 <div class="layers__rig">
                   <div class="layer layer--business">
                     <div class="ui-nav"><i class="ui-logo"></i><i></i><i></i><i></i><b class="ui-pill"></b></div>
@@ -161,28 +161,28 @@
 
               <ol class="services__list">
                 <li class="service is-active">
-                  <h3><button class="service__btn" type="button" aria-pressed="true">Business websites</button></h3>
+                  <h3><button class="service__btn" type="button" aria-pressed="true"><span>Business websites</span></button></h3>
                   <div class="service__body">
                     <p>Present your business with confidence.</p>
                     <p class="service__for">For shops, clinics, studios and local services.</p>
                   </div>
                 </li>
                 <li class="service">
-                  <h3><button class="service__btn" type="button" aria-pressed="false">Portfolios</button></h3>
+                  <h3><button class="service__btn" type="button" aria-pressed="false"><span>Portfolios</span></button></h3>
                   <div class="service__body">
                     <p>Show your best work in one place.</p>
                     <p class="service__for">For designers, photographers, students and creators.</p>
                   </div>
                 </li>
                 <li class="service">
-                  <h3><button class="service__btn" type="button" aria-pressed="false">Online stores and menus</button></h3>
+                  <h3><button class="service__btn" type="button" aria-pressed="false"><span>Online stores and menus</span></button></h3>
                   <div class="service__body">
                     <p>Help customers browse and choose.</p>
                     <p class="service__for">For caf&eacute;s, bakeries, boutiques and home businesses.</p>
                   </div>
                 </li>
                 <li class="service">
-                  <h3><button class="service__btn" type="button" aria-pressed="false">Web apps</button></h3>
+                  <h3><button class="service__btn" type="button" aria-pressed="false"><span>Web apps</span></button></h3>
                   <div class="service__body">
                     <p>Custom tools for the way you work.</p>
                     <p class="service__for">For dashboards, bookings and the systems behind a business.</p>
@@ -269,7 +269,7 @@
               <p class="order__intro">Fill this in and WhatsApp opens with your message ready. Nothing is sent until you press send there.</p>
               <ul class="order__contact">
                 <li><span>WhatsApp</span><a href="https://wa.me/919982544221" target="_blank" rel="noopener">+91 99825 44221<span class="sr-only"> (opens WhatsApp)</span></a></li>
-                <li><span>Email</span><button class="copy-email" type="button" data-copy="divyanshkhatter19@gmail.com">divyanshkhatter19@gmail.com<span class="copy-email__tip" aria-hidden="true">Copy</span></button></li>
+                <li><span>Email</span><button class="copy-email" type="button" data-copy="divyanshkhatter19@gmail.com"><span class="copy-email__addr">divyanshkhatter19@gmail.com</span><span class="copy-email__tip" aria-hidden="true">Copy</span></button></li>
               </ul>
             </div>
 
@@ -348,7 +348,7 @@
         <p class="wrap footer__sign" aria-hidden="true"><span>You imagine it.</span> <span>We build it.</span></p>
         <div class="wrap footer__top">
           <div class="footer__brand">
-            <a href="#top" aria-label="Divora, back to top"><img src="/brand/divora-wordmark.svg" width="140" height="23" alt="" /></a>
+            <a class="footer__logo" href="#top" aria-label="Divora, back to top"><svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418.4 67" width="140" height="22.4" aria-hidden="true" focusable="false"><defs><linearGradient id="wm-g-foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6D2A8"/><stop offset=".45" stop-color="#C9A86C"/><stop offset="1" stop-color="#A07C45"/></linearGradient></defs><path class="wm-l" fill-rule="evenodd" fill="#F1ECE2" d="M37.10 67L4.80 67L4.80 0L37.10 0Q53.30 0 62.75 8.90Q72.20 17.80 72.20 33.50Q72.20 49.20 62.75 58.10Q53.30 67 37.10 67M37.10 13.50L19.80 13.50L19.80 53.50L37.10 53.50Q47.70 53.50 51.95 49.35Q56.20 45.20 56.20 33.50Q56.20 21.80 51.95 17.65Q47.70 13.50 37.10 13.50"/><path class="wm-l" fill-rule="evenodd" fill="#F1ECE2" d="M99.70 0L99.70 67L84.70 67L84.70 0"/><path class="wm-l" fill-rule="evenodd" fill="#F1ECE2" d="M185.80 0L158 67L136.60 67L108.80 0L126.90 0L147 51.80L148 51.80L167.80 0"/><path class="wm-ring" fill-rule="evenodd" fill="url(#wm-g-foot)" d="M191 33.5a33.5 33.5 0 1 0 67 0a33.5 33.5 0 1 0 -67 0ZM197.03 33.5a22.11 22.11 0 1 0 44.22 0a22.11 22.11 0 1 0 -44.22 0Z"/><path class="wm-l" fill-rule="evenodd" fill="#F1ECE2" d="M283 42.70L283 67L268 67L268 0L305 0Q317.40 0 324.15 5.25Q330.90 10.50 330.90 20.10Q330.90 36.90 312 38.70L312 39.50Q316.20 40.60 318.45 42.80Q320.70 45 322.80 49L332.50 67L315.10 67L305.90 49.60Q303.80 45.60 301.20 44.15Q298.60 42.70 292.90 42.70L283 42.70M304.90 13.50L283 13.50L283 31.40L304.90 31.40Q310.40 31.40 312.80 29.45Q315.20 27.50 315.20 22.40Q315.20 17.50 312.75 15.50Q310.30 13.50 304.90 13.50"/><path class="wm-l" fill-rule="evenodd" fill="#F1ECE2" d="M361.90 52.20L355.50 67L338.70 67L368 0L389.40 0L418.90 67L401.70 67L395.40 52.20L361.90 52.20M378.10 13.70L374 24.10L367.70 38.70L389.60 38.70L383.30 24.10L379.20 13.70"/></svg></a>
             <p>Website design studio</p>
           </div>
           <nav class="footer__nav" aria-label="Footer">
@@ -356,7 +356,7 @@
           </nav>
           <div class="footer__contact">
             <p><span>WhatsApp / Phone</span><a href="https://wa.me/919982544221" target="_blank" rel="noopener">+91 99825 44221</a></p>
-            <p><span>Email</span><button class="copy-email" type="button" data-copy="divyanshkhatter19@gmail.com">divyanshkhatter19@gmail.com<span class="copy-email__tip" aria-hidden="true">Copy</span></button></p>
+            <p><span>Email</span><button class="copy-email" type="button" data-copy="divyanshkhatter19@gmail.com"><span class="copy-email__addr">divyanshkhatter19@gmail.com</span><span class="copy-email__tip" aria-hidden="true">Copy</span></button></p>
           </div>
         </div>
         <div class="wrap footer__base">

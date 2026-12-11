@@ -25,7 +25,7 @@ function workList(): Plugin {
             <h3 class="project__name">${esc(p.name)}</h3>
             <p class="project__type">${esc(p.type)}</p>
             <p class="project__desc">${esc(p.description)}</p>
-            <a class="project__visit" href="${p.url}" target="_blank" rel="noopener">Visit live site<span class="sr-only"> of ${esc(p.name)} (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <a class="project__visit" href="${p.url}" target="_blank" rel="noopener">Visit live site<span class="sr-only"> of ${esc(p.name)} (opens in a new tab)</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
           </div>
         </li>`,
         )

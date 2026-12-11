@@ -88,9 +88,9 @@ export function scrollToEl(target: HTMLElement, immediate = false) {
   if (lenis && !immediate) {
     const dist = Math.abs(target.getBoundingClientRect().top);
     const duration = Math.min(2.2, 0.8 + dist / 4000);
-    // Respect scroll-margin-top, so a section with little top padding lands below the fixed bar.
-    const offset = target === document.body ? 0 : -(parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
-    lenis.scrollTo(target === document.body ? 0 : target, { duration, offset, onComplete: focus });
+    // Lenis already honours the target's scroll-margin-top (so a section lands below the fixed bar):
+    // no extra offset here, or it would be counted twice.
+    lenis.scrollTo(target === document.body ? 0 : target, { duration, onComplete: focus });
   } else {
     target === document.body ? window.scrollTo(0, 0) : target.scrollIntoView();
     focus();

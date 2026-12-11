@@ -7,6 +7,7 @@ import { initServices } from './ui/services';
 import { initProcess } from './ui/process';
 import { initOrder } from './ui/order';
 import { initCopyEmail } from './ui/copy';
+import { initInteract } from './ui/interact';
 import { detectQuality } from './world/quality';
 
 const root = document.documentElement;
@@ -51,6 +52,7 @@ initServices();
 initProcess();
 initOrder();
 initCopyEmail();
+initInteract();
 
 const quality = detectQuality();
 initWork(!!quality);
