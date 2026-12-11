@@ -8,7 +8,7 @@ const DROPS = 5;
 const REACH = 150; // px around the button where tendrils start to reach
 
 interface Venom {
-  el: HTMLAnchorElement;
+  el: HTMLElement;
   drops: HTMLElement[];
   body: HTMLElement;
   pos: { x: number; y: number; s: number; vx: number; vy: number }[];
@@ -23,7 +23,7 @@ let mx = -9999;
 let my = -9999;
 let raf = 0;
 
-function build(el: HTMLAnchorElement): Venom {
+function build(el: HTMLElement): Venom {
   const label = el.textContent?.trim() || "Let's build it.";
   el.textContent = '';
   el.classList.add('is-live');
@@ -137,7 +137,7 @@ export function initVenom() {
     });
   });
 
-  document.querySelectorAll<HTMLAnchorElement>('a.venom').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('.venom').forEach((el) => {
     const v = build(el);
     all.push(v);
     io.observe(el);

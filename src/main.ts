@@ -3,6 +3,10 @@ import { state } from './state';
 import { initScroll } from './ui/scroll';
 import { initWork } from './ui/work';
 import { initVenom } from './ui/venom';
+import { initServices } from './ui/services';
+import { initProcess } from './ui/process';
+import { initOrder } from './ui/order';
+import { initCopyEmail } from './ui/copy';
 import { detectQuality } from './world/quality';
 
 const root = document.documentElement;
@@ -43,6 +47,10 @@ initIntro();
 initPointer();
 initScroll();
 initVenom();
+initServices();
+initProcess();
+initOrder();
+initCopyEmail();
 
 const quality = detectQuality();
 initWork(!!quality);

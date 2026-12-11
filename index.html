@@ -113,57 +113,262 @@
           </div>
         </section>
 
-        <!-- 4 · Services (full build in the next pass) -->
+        <!-- 4 · Services: an exploded stack of website layers -->
         <section class="services" id="services" aria-labelledby="services-title">
-          <div class="wrap">
+          <div class="wrap services__head">
             <p class="eyebrow">What we build</p>
             <h2 id="services-title">Four kinds of website. <em>One standard.</em></h2>
-            <ul class="services__list">
-              <li><h3>Business websites</h3><p>Present your business with confidence.</p></li>
-              <li><h3>Portfolios</h3><p>Show your best work in one place.</p></li>
-              <li><h3>Online stores and menus</h3><p>Help customers browse and choose.</p></li>
-              <li><h3>Web apps</h3><p>Custom tools for the way you work.</p></li>
-            </ul>
+          </div>
+          <div class="services__stage">
+            <div class="wrap services__grid">
+              <div class="layers" aria-hidden="true">
+                <div class="layers__rig">
+                  <div class="layer layer--business">
+                    <div class="ui-nav"><i class="ui-logo"></i><i></i><i></i><i></i><b class="ui-pill"></b></div>
+                    <div class="ui-hero">
+                      <div class="ui-hero__copy"><i class="ui-h ui-h--hot"></i><i class="ui-h"></i><i class="ui-t"></i><i class="ui-t ui-t--short"></i><b class="ui-btn"></b></div>
+                      <div class="ui-hero__img"></div>
+                    </div>
+                    <div class="ui-cards"><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="layer layer--portfolio">
+                    <div class="ui-nav"><i class="ui-logo ui-logo--ring"></i><i></i><i></i></div>
+                    <div class="ui-gallery"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="layer layer--store">
+                    <div class="ui-nav"><i class="ui-logo"></i><i></i><i></i><b class="ui-cart"></b></div>
+                    <div class="ui-chips"><i class="is-on"></i><i></i><i></i><i></i></div>
+                    <div class="ui-items">
+                      <div><i class="ui-thumb"></i><i class="ui-t"></i><i class="ui-t ui-t--short"></i><b></b></div>
+                      <div><i class="ui-thumb"></i><i class="ui-t"></i><i class="ui-t ui-t--short"></i><b></b></div>
+                      <div><i class="ui-thumb"></i><i class="ui-t"></i><i class="ui-t ui-t--short"></i><b></b></div>
+                      <div><i class="ui-thumb"></i><i class="ui-t"></i><i class="ui-t ui-t--short"></i><b></b></div>
+                    </div>
+                  </div>
+                  <div class="layer layer--app">
+                    <div class="ui-side"><i class="ui-logo"></i><i class="is-on"></i><i></i><i></i><i></i></div>
+                    <div class="ui-main">
+                      <div class="ui-stats"><i></i><i></i><i></i></div>
+                      <div class="ui-chart">
+                        <svg viewBox="0 0 200 70" preserveAspectRatio="none"><defs><linearGradient id="ui-chart-g" x1="0" x2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset=".55" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF3D1F"/></linearGradient></defs><path d="M0 58 C 22 54, 30 40, 50 44 S 80 30, 100 34 S 135 14, 150 20 S 185 6, 200 8" fill="none" stroke="url(#ui-chart-g)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+                      </div>
+                      <div class="ui-rows"><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="layers__glow"></div>
+              </div>
+
+              <ol class="services__list">
+                <li class="service is-active">
+                  <h3><button class="service__btn" type="button" aria-pressed="true"><span class="service__num" aria-hidden="true">01</span>Business websites</button></h3>
+                  <div class="service__body">
+                    <p>Present your business with confidence.</p>
+                    <p class="service__for">For shops, clinics, studios and local services.</p>
+                  </div>
+                </li>
+                <li class="service">
+                  <h3><button class="service__btn" type="button" aria-pressed="false"><span class="service__num" aria-hidden="true">02</span>Portfolios</button></h3>
+                  <div class="service__body">
+                    <p>Show your best work in one place.</p>
+                    <p class="service__for">For designers, photographers, students and creators.</p>
+                  </div>
+                </li>
+                <li class="service">
+                  <h3><button class="service__btn" type="button" aria-pressed="false"><span class="service__num" aria-hidden="true">03</span>Online stores and menus</button></h3>
+                  <div class="service__body">
+                    <p>Help customers browse and choose.</p>
+                    <p class="service__for">For caf&eacute;s, bakeries, boutiques and home businesses.</p>
+                  </div>
+                </li>
+                <li class="service">
+                  <h3><button class="service__btn" type="button" aria-pressed="false"><span class="service__num" aria-hidden="true">04</span>Web apps</button></h3>
+                  <div class="service__body">
+                    <p>Custom tools for the way you work.</p>
+                    <p class="service__for">For dashboards, bookings and the systems behind a business.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
           </div>
         </section>
 
-        <!-- 5 · How it works (full build in the next pass) -->
+        <!-- 5 · How it works: a light travels the path -->
         <section class="process" id="process" aria-labelledby="process-title">
           <div class="wrap">
             <p class="eyebrow">How it works</p>
-            <h2 id="process-title">From idea to live <em>in about a week.</em></h2>
-            <ol class="process__list">
-              <li><h3>Send your idea</h3></li>
-              <li><h3>We discuss it and agree on a price</h3></li>
-              <li><h3>You review the design</h3></li>
-              <li><h3>Your website goes live</h3></li>
-            </ol>
+            <h2 id="process-title">From idea to live, <em>usually in a week.</em></h2>
+            <div class="path">
+              <svg class="path__svg" aria-hidden="true" focusable="false">
+                <path class="path__base" />
+                <path class="path__lit" />
+                <circle class="path__comet" r="5" />
+              </svg>
+              <ol class="path__steps">
+                <li class="step">
+                  <span class="step__node" aria-hidden="true"></span>
+                  <p class="step__num" aria-hidden="true">01</p>
+                  <h3>Send your idea</h3>
+                  <p>Fill in the short form below. WhatsApp opens with your idea already written out, ready for you to send.</p>
+                </li>
+                <li class="step">
+                  <span class="step__node" aria-hidden="true"></span>
+                  <p class="step__num" aria-hidden="true">02</p>
+                  <h3>We discuss it and agree on a price</h3>
+                  <p>We talk it through on WhatsApp. Prices are affordable, and you get yours once we understand your idea.</p>
+                </li>
+                <li class="step">
+                  <span class="step__node" aria-hidden="true"></span>
+                  <p class="step__num" aria-hidden="true">03</p>
+                  <h3>You review the design</h3>
+                  <p>You see your website before anyone else does, and tell us what to change until it feels right.</p>
+                </li>
+                <li class="step">
+                  <span class="step__node" aria-hidden="true"></span>
+                  <p class="step__num" aria-hidden="true">04</p>
+                  <h3>Your website goes live</h3>
+                  <p>We put it online, fast on every phone and laptop. Most websites go live within a week.</p>
+                </li>
+              </ol>
+            </div>
           </div>
         </section>
 
-        <!-- About (full build in the next pass) -->
+        <!-- Founder -->
         <section class="about" id="about" aria-labelledby="about-title">
-          <div class="wrap">
-            <p class="eyebrow">The founder</p>
-            <h2 id="about-title">Divyansh Khatter</h2>
+          <div class="wrap about__grid">
+            <div class="about__lead">
+              <p class="eyebrow">The founder</p>
+              <h2 id="about-title">I&rsquo;m 18. Every website <em>carries my name.</em></h2>
+            </div>
+            <div class="about__body">
+              <p class="about__intro">Hi, I&rsquo;m Divyansh Khatter, and Divora is my studio. I design and build every website myself, so the person you message on WhatsApp is the person who makes your site.</p>
+              <p>Starting young means I learn fast, reply fast and treat every project as the one people will judge me by. Because it is.</p>
+              <dl class="facts">
+                <div><dt>Founder</dt><dd>Divyansh Khatter</dd></div>
+                <div><dt>Age</dt><dd>18</dd></div>
+                <div><dt>Builds</dt><dd>Design, frontend and backend</dd></div>
+                <div><dt>Delivery</dt><dd>Usually within a week</dd></div>
+                <div><dt>Pricing</dt><dd>Affordable, shared once we hear your idea</dd></div>
+              </dl>
+              <p class="about__sign" aria-hidden="true">Divyansh</p>
+            </div>
           </div>
         </section>
 
-        <!-- 6 · Order (full form in the next pass) -->
+        <!-- 6 · Order via WhatsApp -->
         <section class="order" id="order" aria-labelledby="order-title" tabindex="-1">
-          <div class="wrap">
-            <p class="eyebrow">Order your website</p>
-            <h2 id="order-title">Tell us your idea.</h2>
-            <p>The order form arrives in the next pass. Until then: <a href="https://wa.me/919982544221">WhatsApp +91 99825 44221</a></p>
+          <div class="wrap order__grid">
+            <div class="order__lead">
+              <p class="eyebrow">Order your website</p>
+              <h2 id="order-title">Tell us <em>your idea.</em></h2>
+              <p class="order__intro">Fill this in and WhatsApp opens with your message ready. Nothing is sent until you press send there.</p>
+              <ul class="order__contact">
+                <li><span>WhatsApp</span><a href="https://wa.me/919982544221" target="_blank" rel="noopener">+91 99825 44221<span class="sr-only"> (opens WhatsApp)</span></a></li>
+                <li><span>Email</span><button class="copy-email" type="button" data-copy="divyanshkhatter19@gmail.com">divyanshkhatter19@gmail.com<span class="copy-email__tip" aria-hidden="true">Copy</span></button></li>
+              </ul>
+            </div>
+
+            <div class="order__panel">
+              <form class="form" novalidate aria-describedby="form-note">
+                <div class="field">
+                  <label for="f-name">Your name</label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" />
+                  <p class="field__error" id="e-name"></p>
+                </div>
+                <div class="field">
+                  <label for="f-business">Business name <span class="opt">optional</span></label>
+                  <input id="f-business" name="business" type="text" autocomplete="organization" />
+                </div>
+                <fieldset class="field" aria-describedby="e-type">
+                  <legend>Type of website</legend>
+                  <div class="chips">
+                    <label class="chip"><input type="radio" name="type" value="Business website" required /><span>Business website</span></label>
+                    <label class="chip"><input type="radio" name="type" value="Portfolio" /><span>Portfolio</span></label>
+                    <label class="chip"><input type="radio" name="type" value="Online store or menu" /><span>Online store or menu</span></label>
+                    <label class="chip"><input type="radio" name="type" value="Web app" /><span>Web app</span></label>
+                    <label class="chip"><input type="radio" name="type" value="Not sure" /><span>Not sure</span></label>
+                  </div>
+                  <p class="field__error" id="e-type"></p>
+                </fieldset>
+                <div class="field">
+                  <label for="f-details">What you need</label>
+                  <textarea data-lenis-prevent id="f-details" name="details" rows="4" required aria-describedby="h-details e-details" placeholder="What the website is for, pages you want, sites you like..."></textarea>
+                  <p class="field__hint" id="h-details">A few lines is plenty.</p>
+                  <p class="field__error" id="e-details"></p>
+                </div>
+                <fieldset class="field">
+                  <legend>Budget <span class="opt">optional</span></legend>
+                  <div class="chips">
+                    <label class="chip"><input type="radio" name="budget" value="Under ₹10,000" /><span>Under ₹10,000</span></label>
+                    <label class="chip"><input type="radio" name="budget" value="₹10,000 to ₹25,000" /><span>₹10k to ₹25k</span></label>
+                    <label class="chip"><input type="radio" name="budget" value="₹25,000 to ₹50,000" /><span>₹25k to ₹50k</span></label>
+                    <label class="chip"><input type="radio" name="budget" value="Above ₹50,000" /><span>Above ₹50k</span></label>
+                    <label class="chip"><input type="radio" name="budget" value="Not sure yet" /><span>Not sure yet</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="field">
+                  <legend>Preferred timeline <span class="opt">optional</span></legend>
+                  <div class="chips">
+                    <label class="chip"><input type="radio" name="timeline" value="ASAP" /><span>ASAP</span></label>
+                    <label class="chip"><input type="radio" name="timeline" value="1 week" /><span>1 week</span></label>
+                    <label class="chip"><input type="radio" name="timeline" value="2 weeks" /><span>2 weeks</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="field field--phone" aria-describedby="e-phone">
+                  <legend>Phone number</legend>
+                  <div class="phone">
+                    <label class="sr-only" for="f-code">Country code</label>
+                    <input id="f-code" name="code" type="text" inputmode="tel" autocomplete="tel-country-code" value="+91" maxlength="5" />
+                    <label class="sr-only" for="f-phone">Phone number</label>
+                    <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="98765 43210" />
+                  </div>
+                  <p class="field__error" id="e-phone"></p>
+                </fieldset>
+
+                <div class="form__submit">
+                  <button class="venom" type="submit">Let's build it.</button>
+                  <p class="form__note" id="form-note">Opens WhatsApp with your message ready. Nothing is sent until you press send.</p>
+                </div>
+              </form>
+
+              <div class="done" role="status" aria-live="polite" hidden>
+                <p class="done__title" tabindex="-1"></p>
+                <p class="done__sub"></p>
+                <div class="done__actions">
+                  <button class="done__copy" type="button">Copy again</button>
+                  <a class="done__open" href="https://wa.me/919982544221" target="_blank" rel="noopener">Open WhatsApp</a>
+                  <button class="done__edit" type="button">Edit details</button>
+                </div>
+                <details class="done__preview">
+                  <summary>See your message</summary>
+                  <pre></pre>
+                </details>
+              </div>
+            </div>
           </div>
         </section>
       </main>
 
       <footer class="footer">
-        <div class="wrap">
-          <p>© 2026 Divora. You imagine it. We build it.</p>
-          <p><a href="https://wa.me/919982544221">+91 99825 44221</a></p>
+        <div class="wrap footer__top">
+          <div class="footer__brand">
+            <a href="#top" aria-label="Divora, back to top"><img src="/brand/divora-wordmark.svg" width="140" height="23" alt="" /></a>
+            <p>Website Design Studio</p>
+          </div>
+          <nav class="footer__nav" aria-label="Footer">
+            <a href="#work">Work</a><a href="#services">Services</a><a href="#process">How it works</a><a href="#about">About</a><a href="#order">Order</a>
+          </nav>
+          <div class="footer__contact">
+            <p><span>WhatsApp / Phone</span><a href="https://wa.me/919982544221" target="_blank" rel="noopener">+91 99825 44221</a></p>
+            <p><span>Email</span><button class="copy-email" type="button" data-copy="divyanshkhatter19@gmail.com">divyanshkhatter19@gmail.com<span class="copy-email__tip" aria-hidden="true">Copy</span></button></p>
+          </div>
         </div>
+        <div class="wrap footer__base">
+          <p>&copy; 2026 Divora. You imagine it. We build it.</p>
+          <a class="crafted" href="https://divora-tau.vercel.app/" aria-label="Crafted by Divora"><img src="/brand/divora-mark.svg" width="14" height="14" alt="" />Crafted by Divora</a>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
       </footer>
     </div>
 

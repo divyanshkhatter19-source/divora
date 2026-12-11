@@ -196,7 +196,7 @@ export class World {
 
     const p = state.rift;
     const fade = state.afterWork;
-    this.canvas.style.opacity = fade > 0 ? String(1 - fade * 0.82) : '';
+    this.canvas.style.opacity = fade > 0 ? String(1 - fade) : ''; // later sections sit on the plain void
     if (fade >= 1) return; // the scene is behind later sections, no need to draw
 
     const listMode = state.workMode === 'list';

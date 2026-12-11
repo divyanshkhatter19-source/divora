@@ -7,7 +7,9 @@ const els = {
   hero: document.querySelector<HTMLElement>('.hero')!,
   rift: document.querySelector<HTMLElement>('.rift-space')!,
   work: document.querySelector<HTMLElement>('.work')!,
+  topbar: document.querySelector<HTMLElement>('.topbar'),
 };
+let solid = false;
 const geo = { workTop: 0, workHeight: 0, heroH: 0 };
 
 export function measure() {
@@ -34,6 +36,11 @@ function update() {
   state.tunnel = t * (state.panelCount - 1);
   state.tunnelEased = dwell(state.tunnel);
   state.afterWork = clamp((y - (geo.workTop + geo.workHeight - vh)) / (vh * 0.7));
+  const s = state.afterWork > 0.3;
+  if (s !== solid) {
+    solid = s;
+    els.topbar?.classList.toggle('is-solid', s);
+  }
 }
 
 export function initScroll() {
@@ -85,6 +92,16 @@ export function scrollToEl(target: HTMLElement, immediate = false) {
   } else {
     target === document.body ? window.scrollTo(0, 0) : target.scrollIntoView();
     focus();
+  }
+}
+
+/** Scroll to a page position (smooth unless reduced motion). */
+export function scrollToY(y: number) {
+  if (lenis) {
+    const dist = Math.abs(y - lenis.scroll);
+    lenis.scrollTo(y, { duration: Math.min(1.6, 0.6 + dist / 3000) });
+  } else {
+    window.scrollTo({ top: y, behavior: 'auto' });
   }
 }
 
