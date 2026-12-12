@@ -278,7 +278,7 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 
 /* ───────────────────────── 4 · Services: exploded layers ───────────────────────── */
 .services { position: relative; padding-top: clamp(110px, 14vw, 190px); }
-.services__head h2 { margin-top: 18px; max-width: 13ch; }
+.services__head h2 { max-width: 13ch; }
 .services__stage { position: relative; }
 .services__grid { display: grid; gap: 28px; padding-top: 40px; padding-bottom: 40px; }
 /* Scroll-driven: the stage pins while the layers peel away one by one. */
