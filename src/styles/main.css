@@ -208,12 +208,7 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 }
 .work__title { display: none; }
 .js .work:not(.is-list) .work__head { opacity: 0; transform: translateY(-8px); transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out); }
-.js .work.is-pinned:not(.is-list) .work__head, .js .work:not(.is-list) .work__head:focus-within { opacity: 1; transform: none; }
-.work__toggle {
-  font-size: 13px; font-weight: 500; padding: 9px 16px; border-radius: 999px; cursor: pointer;
-  background: rgba(12, 14, 20, 0.6); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-}
-.when-list { display: none; }
+.js .work.is-pinned:not(.is-list) .work__head { opacity: 1; transform: none; }
 .work__list { list-style: none; margin: 0; padding: 0; }
 
 /* Tunnel mode: one project at a time over the 3D panel */
@@ -256,14 +251,11 @@ main, .footer, .topbar { position: relative; z-index: 1; }
   .project--next { width: min(38vw, 560px); }
 }
 
-/* List mode: for people who prefer it, reduced motion, or no WebGL */
+/* List mode: for reduced motion, or no WebGL */
 .work.is-list, html:not(.js) .work, .no-webgl .work { height: auto; padding: 120px 0 80px; }
 .work.is-list .work__stage, html:not(.js) .work__stage, .no-webgl .work__stage { position: static; height: auto; overflow: visible; }
 .work.is-list .work__head, html:not(.js) .work__head, .no-webgl .work__head { position: static; padding: 0 var(--pad); margin-bottom: 56px; }
 .work.is-list .work__title, html:not(.js) .work__title, .no-webgl .work__title { display: block; width: 100%; order: 2; font-size: clamp(2.4rem, 6.4vw, 5.8rem); }
-.work.is-list .when-list { display: inline; }
-.work.is-list .when-tunnel { display: none; }
-.no-webgl .work__toggle { display: none; }
 .work.is-list .work__list, html:not(.js) .work__list, .no-webgl .work__list { display: grid; gap: clamp(64px, 10vw, 140px); padding: 0 var(--pad); }
 .work.is-list .project, html:not(.js) .project, .no-webgl .project { position: relative; inset: auto; width: auto; visibility: visible; opacity: 1; transform: none; display: grid; gap: 28px; align-items: center; }
 .work.is-list .project__shot, html:not(.js) .project__shot, .no-webgl .project__shot {
@@ -608,15 +600,12 @@ button.venom { border: 0; }
 .project__visit:active { scale: 0.96; }
 
 /* Outline pills: a soft light follows the cursor inside them. */
-.work__toggle, .done__actions > * { position: relative; isolation: isolate; overflow: hidden; }
+.done__actions > * { position: relative; isolation: isolate; overflow: hidden; }
 .chip span { position: relative; isolation: isolate; overflow: hidden; }
-.work__toggle::after, .done__copy::after, .done__edit::after, .chip span::after {
+.done__copy::after, .done__edit::after, .chip span::after {
   content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s;
   background: radial-gradient(90px circle at var(--sx, 50%) var(--sy, 50%), rgba(246, 234, 210, 0.2), rgba(246, 234, 210, 0) 70%);
 }
-.work__toggle { transition: border-color 0.3s, color 0.3s, scale 0.2s var(--ease-out); }
-.work__toggle:focus-visible { border-color: var(--gold); }
-.work__toggle:active { scale: 0.96; }
 
 /* Scroll cues */
 .hero__scroll, .project__scroll { transition: color 0.3s; }
@@ -700,8 +689,7 @@ button.venom { border: 0; }
   .project__visit:hover .arr svg:first-child { transform: translate(115%, -115%); }
   .project__visit:hover .arr svg + svg { transform: none; }
 
-  .work__toggle:hover { border-color: rgba(230, 210, 168, 0.55); color: var(--ink); }
-  .work__toggle:hover::after, .done__copy:hover::after, .done__edit:hover::after, .chip:hover span::after { opacity: 1; }
+  .done__copy:hover::after, .done__edit:hover::after, .chip:hover span::after { opacity: 1; }
 
   .hero__scroll:hover, .project__scroll:hover { color: var(--ink); }
   .hero__scroll:hover i, .project__scroll:hover i { filter: brightness(1.5) saturate(0.8); }

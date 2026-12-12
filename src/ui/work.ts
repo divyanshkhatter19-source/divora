@@ -1,26 +1,20 @@
 import { state } from '../state';
 import { onFrame } from '../loop';
-import { measure, scrollToEl } from './scroll';
+import { measure } from './scroll';
 
 const section = document.querySelector<HTMLElement>('.work')!;
 const items = Array.from(section.querySelectorAll<HTMLElement>('.project'));
-const toggle = section.querySelector<HTMLButtonElement>('.work__toggle')!;
 const bar = section.querySelector<HTMLElement>('.work__progress')!;
 
-const listeners = new Set<(mode: 'tunnel' | 'list') => void>();
-export const onWorkMode = (fn: (mode: 'tunnel' | 'list') => void) => listeners.add(fn);
-
-function setMode(mode: 'tunnel' | 'list', keepPlace = true) {
+/** The tunnel, or a plain list for reduced motion and browsers without WebGL. Set once, at start. */
+function setMode(mode: 'tunnel' | 'list') {
   state.workMode = mode;
   section.classList.toggle('is-list', mode === 'list');
-  toggle.setAttribute('aria-pressed', String(mode === 'list'));
   items.forEach((el) => {
     el.classList.remove('is-active');
     el.removeAttribute('inert');
   });
   measure();
-  if (keepPlace) scrollToEl(section, true);
-  listeners.forEach((fn) => fn(mode));
 }
 
 export function initWork(webgl: boolean) {
@@ -28,11 +22,10 @@ export function initWork(webgl: boolean) {
   section.style.setProperty('--n', String(items.length));
 
   if (!webgl) {
-    setMode('list', false);
+    setMode('list');
     return;
   }
-  setMode(state.reduced ? 'list' : 'tunnel', false);
-  toggle.addEventListener('click', () => setMode(state.workMode === 'tunnel' ? 'list' : 'tunnel'));
+  setMode(state.reduced ? 'list' : 'tunnel');
 
   let active = -2;
   let pinned = false;

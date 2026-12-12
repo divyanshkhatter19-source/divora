@@ -39,7 +39,7 @@ function spotlight() {
     'pointermove',
     (e) => {
       if (!isMouse(e)) return;
-      const hit = (e.target as Element | null)?.closest?.<HTMLElement>('.work__toggle, .done__copy, .done__edit, .chip');
+      const hit = (e.target as Element | null)?.closest?.<HTMLElement>('.done__copy, .done__edit, .chip');
       if (!hit) return;
       const el = hit.classList.contains('chip') ? hit.querySelector<HTMLElement>('span') : hit;
       if (!el) return;
