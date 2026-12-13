@@ -444,7 +444,7 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 }
 
 /* ───────────────────────── 6 · Order ───────────────────────── */
-.order { position: relative; padding: clamp(36px, 5vw, 72px) 0 clamp(80px, 10vw, 150px); scroll-margin-top: 64px; }
+.order { position: relative; padding: clamp(36px, 5vw, 72px) 0; scroll-margin-top: 64px; }
 .order:focus { outline: none; }
 .order__grid { display: grid; gap: 44px; }
 .order h2 { margin: 18px 0 22px; }
@@ -734,7 +734,7 @@ button.venom { border: 0; }
 }
 
 /* ───────────────────────── Questions ───────────────────────── */
-.faq { position: relative; padding: clamp(36px, 5vw, 72px) 0; scroll-margin-top: 64px; }
+.faq { position: relative; padding: clamp(36px, 5vw, 72px) 0 clamp(80px, 10vw, 150px); scroll-margin-top: 64px; }
 .faq__grid { display: grid; gap: clamp(28px, 4vw, 48px); }
 .faq h2 { max-width: 14ch; font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
 .faq__list { border-top: 1px solid var(--line); }
