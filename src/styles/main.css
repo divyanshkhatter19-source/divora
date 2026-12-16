@@ -436,6 +436,10 @@ main, .footer, .topbar { position: relative; z-index: 1; }
 .facts div { display: grid; grid-template-columns: 132px 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
 .facts dt { color: var(--mute); font-size: 15px; }
 .facts dd { margin: 0; }
+.facts__link { display: inline-flex; align-items: center; gap: 8px; margin: -11px 0; padding: 11px 0; color: var(--gold); text-decoration: none; }
+.facts__link svg { flex: none; width: 16px; height: 16px; transition: translate 0.3s var(--ease-out); }
+.facts__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.facts__link:hover svg { translate: 2px -2px; }
 @media (min-width: 900px) {
   .about__grid { grid-template-columns: 1fr 1fr; grid-template-areas: 'portrait lead' 'portrait body'; column-gap: 6vw; row-gap: 36px; align-items: start; }
   .about__lead { grid-area: lead; }
