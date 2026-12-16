@@ -36,3 +36,14 @@ colour, so it fits any design.
 The order form never sends anything itself. On submit it validates the fields, copies the message,
 and opens `https://wa.me/919982544221?text=…` from inside the click. The visitor presses send in
 WhatsApp. Timeline choices live in `index.html` (search for `name="timeline"`).
+
+## License
+
+The source code is licensed under the [Apache License 2.0](LICENSE).
+
+The license does not cover these files, which stay with their owners:
+
+- The Divora name and logo (`public/brand/`, `public/favicon.ico`, `public/og.jpg`)
+- The founder's portrait (`public/founder/`)
+- Project screenshots (`public/work/`)
+- Fonts (`public/fonts/`), which keep their own licenses
